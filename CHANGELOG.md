@@ -1,12 +1,7 @@
 # Changelog
 
-What changed for the people who use **TITLE**, newest first. Every entry comes
-from a change merged into this repository.
+## 0.1.0 — 2026-12-09
 
-## Unreleased
-
-### Added
-
-- **Created from the bitbaum starter.** Accounts with email and password,
-  sign-in links, passkeys and two-factor codes; English, German and French;
-  strict security headers; a health check. {#foundation}
+- Launched standalone OrangeCat Studio on the Bitbaum fleet starter (`studio.orangecat.ch`).
+- Added six creative forms (music WAV synthesis, poem, lyrics, story, artwork prompt, film treatment) and deterministic fallback drafting.
+- Added draft history, Markdown export, and OrangeCat share & Publish-with-Cat handoffs.

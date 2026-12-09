@@ -35,6 +35,8 @@ export function contentSecurityPolicy(
     // blocking them would only break layout.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
+    // Client-side WAV synthesizer plays generated scores from object URLs.
+    "media-src 'self' blob:",
     "font-src 'self'",
     `connect-src 'self'${extra}${dev ? " ws:" : ""}`,
     widget ? `frame-src ${LOKI_ORIGIN}` : "frame-src 'none'",
