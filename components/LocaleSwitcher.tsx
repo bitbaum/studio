@@ -1,29 +1,27 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { SiteLocaleSwitch } from "@bitbaum/sitekit/react";
+import { usePathname } from "@/i18n/navigation";
 import { localeNames, routing } from "@/i18n/routing";
 
-/** The same page in another language. Each choice is a real link, so it works without JavaScript. */
+/**
+ * The same page in another language: sitekit's one compact "EN ▾" switch
+ * (0.12), so the masthead keeps room for the name on a phone. Each choice is
+ * an hreflang link and the switch opens without JavaScript.
+ */
 export function LocaleSwitcher({ label }: { label: string }) {
   const pathname = usePathname();
   const current = useLocale();
   return (
-    <ul aria-label={label} className="flex items-center gap-1">
-      {routing.locales.map((locale) => (
-        <li key={locale}>
-          <Link
-            href={pathname}
-            locale={locale}
-            lang={locale}
-            aria-current={locale === current ? "true" : undefined}
-            title={localeNames[locale]}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-sm uppercase text-fg-secondary hover:text-fg-primary aria-[current]:font-semibold aria-[current]:text-fg-primary"
-          >
-            {locale}
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <SiteLocaleSwitch
+      label={label}
+      locales={routing.locales.map((locale) => ({
+        href: `/${locale}${pathname === "/" ? "" : pathname}`,
+        label: localeNames[locale],
+        hreflang: locale,
+        current: locale === current,
+      }))}
+    />
   );
 }
