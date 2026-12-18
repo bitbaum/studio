@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readCreativeDraft } from "@/lib/creative/brief";
 import { renderMusicWav } from "@/lib/creative/music";
 import { addStudioWork, studioWorkToMarkdown, type StudioWork } from "@/lib/creative/works";
-import { buildPublishWithCatUrl, buildShareToOrangeCatUrl } from "@/lib/orangecat";
+import { publishWithCatUrl, shareToOrangeCatUrl } from "@/lib/orangecat";
 
 describe("studio standalone creative domain", () => {
   it("parses creative drafts and synthesizes a valid RIFF WAV header for music scores", () => {
@@ -43,7 +43,7 @@ describe("studio standalone creative domain", () => {
     const list = addStudioWork([], work);
     expect(list).toHaveLength(1);
     expect(studioWorkToMarkdown(work)).toContain("# Platform 3");
-    expect(buildShareToOrangeCatUrl(work)).toContain("/share?");
-    expect(buildPublishWithCatUrl(work)).toContain("/dashboard/cat?prompt=");
+    expect(shareToOrangeCatUrl(work)).toContain("/share?");
+    expect(publishWithCatUrl(work)).toContain("/dashboard/cat?prompt=");
   });
 });
