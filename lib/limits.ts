@@ -3,6 +3,9 @@ import { slidingWindow, toHeaders, type LimitResult } from "limitkit";
 export const limits = {
   ai: slidingWindow({ limit: 20, windowMs: 60 * 60_000 }),
   modelProbe: slidingWindow({ limit: 20, windowMs: 10 * 60_000 }),
+  /** Saving works: every create, revision and image is one save. */
+  works: slidingWindow({ limit: 300, windowMs: 60 * 60_000 }),
+  images: slidingWindow({ limit: 20, windowMs: 60 * 60_000 }),
 };
 export function tooMany(result: LimitResult): Response {
   return Response.json(

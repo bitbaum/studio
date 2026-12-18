@@ -1,3 +1,4 @@
+import { brand } from "@/lib/site";
 import { z } from "zod";
 import {
   CREATIVE_FORMS,
@@ -133,7 +134,7 @@ export const STUDIO_FILE_LABELS = {
   score: "Score",
 } as const;
 export const STUDIO_FILE_RULE = "---";
-const SIGNATURE = "Made in the OrangeCat Studio";
+const SIGNATURE = `Made in the ${brand.name}`;
 
 /** One line per field: a brief typed over several lines stays one line. */
 const oneLine = (value: string) => value.replace(/\s+/g, " ").trim();
