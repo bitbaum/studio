@@ -8,7 +8,8 @@
     "label": "Navigation principale",
     "account": "Votre compte",
     "signIn": "Se connecter",
-    "language": "Langue"
+    "language": "Langue",
+    "tables": "Tables"
   },
   "Footer": {
     "label": "À propos de ce site",
@@ -189,5 +190,148 @@
     "lead": "Notes, décisions et nouvelles des personnes qui développent ce produit.",
     "empty": "Aucun article publié pour le moment.",
     "back": "Retour au journal"
+  },
+  "Dictation": {
+    "voice": "Parler",
+    "stop": "Arrêter",
+    "cancel": "Annuler l’enregistrement",
+    "confirm": "Garder l’enregistrement",
+    "transcribing": "Je note…",
+    "listening": "J’écoute…",
+    "retry": "Réessayer",
+    "dismiss": "Fermer",
+    "problem": {
+      "mic": "Le micro est bloqué. Autorise-le pour ce site dans ton navigateur.",
+      "silence": "On n’a rien entendu. Réessaie, un peu plus près.",
+      "unavailable": "La voix ne marche pas ici pour le moment. Tu peux écrire.",
+      "busy": "Trop de demandes à la fois. Réessaie dans un instant."
+    }
+  },
+  "Tables": {
+    "title": "Une question. Chacun répond seul.",
+    "lede": "De deux à cinq personnes, une minute chacune, à voix haute. Puis vos voix sont montées en une seule pièce que personne n’a écrite.",
+    "steps": {
+      "one": "Choisis une question et envoie le lien à tes amis.",
+      "two": "Chacun répond seul. Personne n’entend encore les autres.",
+      "three": "L’IA fait le montage. Elle n’ajoute aucun mot : ils sont tous de vous."
+    },
+    "signIn": "Se connecter pour ouvrir une table",
+    "guests": "Tes amis n’ont pas besoin de compte, seulement du lien.",
+    "mine": "Tes tables",
+    "status": {
+      "open": "en attente",
+      "cutting": "en montage",
+      "done": "prête à écouter",
+      "stopped": "non montée"
+    },
+    "questions": {
+      "hurting": "Qu’est-ce qui te fait mal ?",
+      "going": "Où vas-tu ?",
+      "notSaying": "Qu’est-ce que tu ne dis pas ?",
+      "home": "D’où viens-tu ?",
+      "lastTime": "C’était quand, la dernière fois ?",
+      "wrong": "En quoi t’es-tu trompé ?"
+    },
+    "tones": {
+      "gentle": {
+        "name": "Doux",
+        "note": "Honnête, mais rien de cruel n’est gardé."
+      },
+      "dark": {
+        "name": "Sombre",
+        "note": "Rien n’est adouci, personne n’est consolé."
+      },
+      "raw": {
+        "name": "Cru 18+",
+        "note": "La colère, la crasse et le sexe restent tels quels."
+      }
+    },
+    "forms": {
+      "poem": "Poème",
+      "scene": "Scène",
+      "strange": "Étrange"
+    },
+    "open": {
+      "question": "La question",
+      "own": "Ma propre question",
+      "ownPlaceholder": "Que ne demanderais-tu jamais à table ?",
+      "tone": "Jusqu’où on va",
+      "seats": "Combien de personnes, avec toi",
+      "submit": "Ouvrir la table"
+    },
+    "name": "Comment les autres t’appellent",
+    "adult": "J’ai 18 ans ou plus.",
+    "invitation": "Tu es invité à une table",
+    "invited": "Tu as une minute pour répondre à voix haute, seul. Quand tout le monde l’a fait, vos voix deviennent une seule pièce, et vous l’entendez tous.",
+    "sit": "S’asseoir",
+    "around": "{count, plural, one {# personne à table} other {# personnes à table}}",
+    "waiting": "{spoke} sur {seats} ont parlé.",
+    "invite": "Envoyer le lien",
+    "copied": "Lien copié",
+    "startNow": "{count, plural, other {Commencer avec les # qui ont parlé}}",
+    "speakAgain": "Changer ma réponse",
+    "cutting": "Tout le monde a parlé. Vos mots sont en cours de montage, cela prend environ une minute.",
+    "failed": "Le montage n’a pas marché cette fois. Tout ce que vous avez dit est encore là.",
+    "spent": "Le montage a échoué trop souvent à cette table. Ouvrez-en une nouvelle pour réessayer.",
+    "tryAgain": "Refaire le montage",
+    "stopped": "Cette table n’a pas été montée. Quelque chose ressemblait à une menace, poussait quelqu’un à se faire du mal ou parlait d’un enfant de façon sexuelle. Personne d’autre n’a vu ni entendu ce qui a été dit.",
+    "another": "Ouvrir une autre table",
+    "keep": "Garder",
+    "help": "Si ça fait plus mal que ce que tu peux porter, parle à quelqu’un maintenant. En Suisse <swiss>appelle le 143</swiss>, ailleurs <lines>trouve une ligne d’écoute dans ton pays</lines>.",
+    "close": {
+      "ask": "Supprimer cette table",
+      "what": "Tous les enregistrements, tous les mots et la pièce seront supprimés, pour tout le monde. C’est définitif.",
+      "yes": "Supprimer"
+    },
+    "leave": {
+      "ask": "Partir et reprendre ma voix",
+      "what": "Ton enregistrement et tes mots seront supprimés, ainsi que la pièce où ils se trouvent. Les autres gardent les leurs.",
+      "yes": "Partir"
+    },
+    "speak": {
+      "start": "Touche et réponds",
+      "stop": "Arrêter",
+      "recording": "Touche quand tu as fini",
+      "listening": "On note ce que tu as dit…",
+      "blocked": "Le micro est bloqué. Autorise-le pour ce site dans ton navigateur, puis touche à nouveau.",
+      "cannot": "Ce navigateur ne peut pas enregistrer. Tu peux écrire ta réponse.",
+      "rule": "Une minute au plus, dans n’importe quelle langue. Les autres ne reçoivent jamais ton enregistrement. Ils reçoivent la pièce, avec ce qu’elle contient de toi.",
+      "write": "Je ne peux pas parler, j’écris",
+      "talk": "Plutôt parler",
+      "check": "Voici ce qui a été entendu. Corrige si un mot est faux.",
+      "yours": "Ton enregistrement",
+      "words": "Ta réponse",
+      "yes": "C’est ce que j’ai dit",
+      "again": "Recommencer"
+    },
+    "piece": {
+      "ways": "Trois montages",
+      "play": "Écouter",
+      "pause": "Pause",
+      "ready": "{seconds} secondes. Appuie sur lecture.",
+      "yours": "Chaque mot est de vous, avec vos propres voix.",
+      "typed": "Chaque mot est de vous. C’était écrit, alors c’est muet.",
+      "read": "Plutôt lire",
+      "noSound": "Le son ne s’est pas chargé. Appuie à nouveau sur lecture.",
+      "best": "C’est celle-ci",
+      "chosenBy": "Choisie par {names}",
+      "private": "Seules les personnes à cette table peuvent l’entendre."
+    },
+    "problems": {
+      "rate_limited": "C’était beaucoup en peu de temps. Réessaie plus tard.",
+      "too_many_tables": "Tu as 50 tables. Supprimes-en une pour en ouvrir une autre.",
+      "adults_only": "Cette table est réservée aux 18 ans et plus.",
+      "gone": "Cette table n’existe plus.",
+      "full": "Toutes les chaises de cette table sont prises.",
+      "started": "À cette table, c’est déjà commencé.",
+      "silence": "On n’a rien entendu. Réessaie, un peu plus près.",
+      "too_short": "Dis au moins trois mots.",
+      "too_long": "C’est plus long qu’une minute.",
+      "busy": "Il y a trop de monde en ce moment. Réessaie dans un instant.",
+      "not_ready": "Il faut d’abord que deux personnes aient parlé.",
+      "offline": "Pas de connexion. Réessaie.",
+      "unknown": "Ça n’a pas marché. Réessaie."
+    },
+    "teaser": "Nouveau : installe-toi à une table avec des amis, et que vos voix deviennent une seule pièce."
   }
 }

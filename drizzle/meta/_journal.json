@@ -15,6 +15,13 @@
       "when": 1797597999308,
       "tag": "0001_studio_works",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798075380174,
+      "tag": "0002_tables",
+      "breakpoints": true
     }
   ]
 }

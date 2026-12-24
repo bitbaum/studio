@@ -8,7 +8,8 @@
     "label": "Main",
     "account": "Your account",
     "signIn": "Sign in",
-    "language": "Language"
+    "language": "Language",
+    "tables": "Tables"
   },
   "Footer": {
     "label": "About this site",
@@ -189,5 +190,148 @@
     "lead": "Notes, decisions and updates from the people building this product.",
     "empty": "No posts have been published yet.",
     "back": "Back to the journal"
+  },
+  "Dictation": {
+    "voice": "Speak",
+    "stop": "Stop",
+    "cancel": "Cancel the recording",
+    "confirm": "Use the recording",
+    "transcribing": "Writing it down…",
+    "listening": "Listening…",
+    "retry": "Try again",
+    "dismiss": "Close",
+    "problem": {
+      "mic": "The microphone is blocked. Allow it for this site in your browser.",
+      "silence": "Nothing was heard. Try again, a little closer.",
+      "unavailable": "Speaking does not work here right now. You can type.",
+      "busy": "Too much at once. Try again in a moment."
+    }
+  },
+  "Tables": {
+    "title": "One question. Everyone answers alone.",
+    "lede": "Two to five people, a minute each, out loud. Then your voices are cut into one piece that none of you wrote.",
+    "steps": {
+      "one": "Pick a question and send the link to your friends.",
+      "two": "Each of you answers alone. Nobody hears the others yet.",
+      "three": "AI cuts it together. It adds no word: all of them are yours."
+    },
+    "signIn": "Sign in to open a table",
+    "guests": "Your friends need no account, only the link.",
+    "mine": "Your tables",
+    "status": {
+      "open": "waiting",
+      "cutting": "being cut",
+      "done": "ready to hear",
+      "stopped": "not cut"
+    },
+    "questions": {
+      "hurting": "What’s hurting you?",
+      "going": "Where are you going?",
+      "notSaying": "What are you not saying?",
+      "home": "Where are you coming from?",
+      "lastTime": "When was the last time?",
+      "wrong": "What did you get wrong?"
+    },
+    "tones": {
+      "gentle": {
+        "name": "Gentle",
+        "note": "Honest, but nothing cruel is kept."
+      },
+      "dark": {
+        "name": "Dark",
+        "note": "Nothing is softened and nobody is comforted."
+      },
+      "raw": {
+        "name": "Raw 18+",
+        "note": "Anger, filth and sex stay as they were said."
+      }
+    },
+    "forms": {
+      "poem": "Poem",
+      "scene": "Scene",
+      "strange": "Strange"
+    },
+    "open": {
+      "question": "The question",
+      "own": "My own question",
+      "ownPlaceholder": "What would you never ask at dinner?",
+      "tone": "How far it goes",
+      "seats": "How many people, with you",
+      "submit": "Open the table"
+    },
+    "name": "What the others call you",
+    "adult": "I am 18 or older.",
+    "invitation": "You’re invited to a table",
+    "invited": "You have a minute to answer out loud, on your own. Once everybody has, your voices become one piece, and you all hear it.",
+    "sit": "Sit down",
+    "around": "{count, plural, one {# person at the table} other {# people at the table}}",
+    "waiting": "{spoke} of {seats} have spoken.",
+    "invite": "Send the link",
+    "copied": "Link copied",
+    "startNow": "{count, plural, other {Start with the # who have spoken}}",
+    "speakAgain": "Change my answer",
+    "cutting": "Everyone has spoken. Your words are being cut together, which takes about a minute.",
+    "failed": "The cut did not work this time. Everything you said is still here.",
+    "spent": "The cut has failed too often at this table. Open a new one to try again.",
+    "tryAgain": "Cut it again",
+    "stopped": "This table was not cut. Something said here sounded like a threat, pushed somebody towards harming themselves, or was sexual about a child. Nobody else has seen or heard what was said.",
+    "another": "Open another table",
+    "keep": "Keep it",
+    "help": "If it hurts more than you can carry, talk to somebody now. <lines>Find a helpline in your country</lines>, or in Switzerland <swiss>call 143</swiss>.",
+    "close": {
+      "ask": "Delete this table",
+      "what": "Every recording, every word and the piece will be deleted, for everybody. This cannot be undone.",
+      "yes": "Delete it"
+    },
+    "leave": {
+      "ask": "Leave and take my voice back",
+      "what": "Your recording and your words will be deleted, and the piece they are in too. The others keep their own.",
+      "yes": "Leave"
+    },
+    "speak": {
+      "start": "Tap and answer",
+      "stop": "Stop",
+      "recording": "Tap when you’re done",
+      "listening": "Writing down what you said…",
+      "blocked": "The microphone is blocked. Allow it for this site in your browser, then tap again.",
+      "cannot": "This browser cannot record. You can write your answer.",
+      "rule": "Up to a minute, in any language. The others never get your recording. They get the piece, with the parts of you that are in it.",
+      "write": "I can’t talk now, I’ll write",
+      "talk": "Speak instead",
+      "check": "This is what was heard. Correct it if a word is wrong.",
+      "yours": "Your recording",
+      "words": "Your answer",
+      "yes": "That’s what I said",
+      "again": "Say it again"
+    },
+    "piece": {
+      "ways": "Three ways to cut it",
+      "play": "Play",
+      "pause": "Pause",
+      "ready": "{seconds} seconds. Press play.",
+      "yours": "Every word is one of yours, in your own voices.",
+      "typed": "Every word is one of yours. It was written, so it is silent.",
+      "read": "Read it instead",
+      "noSound": "The sound did not load. Press play to try again.",
+      "best": "This one is it",
+      "chosenBy": "Chosen by {names}",
+      "private": "Only the people at this table can hear it."
+    },
+    "problems": {
+      "rate_limited": "That was a lot in a short time. Try again later.",
+      "too_many_tables": "You have 50 tables. Delete one to open another.",
+      "adults_only": "This table is for people aged 18 and over.",
+      "gone": "This table no longer exists.",
+      "full": "Every chair at this table is taken.",
+      "started": "This table has already begun.",
+      "silence": "Nothing was heard. Try again, a little closer.",
+      "too_short": "Say at least three words.",
+      "too_long": "That is longer than a minute.",
+      "busy": "Too much is going on right now. Try again in a moment.",
+      "not_ready": "Two people have to speak first.",
+      "offline": "No connection. Try again.",
+      "unknown": "That did not work. Try again."
+    },
+    "teaser": "New: sit down at a table with friends, and let your voices become one piece."
   }
 }

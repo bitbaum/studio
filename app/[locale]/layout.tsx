@@ -1,4 +1,4 @@
-import { SiteMasthead, SiteFooter } from "@bitbaum/sitekit/react";
+import { SiteFooter } from "@bitbaum/sitekit/react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -6,6 +6,7 @@ import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { Masthead } from "@/components/Masthead";
 import { NavLink } from "@/components/NavLink";
 import { link } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -67,14 +68,11 @@ export default async function LocaleLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-surface-page text-fg-primary">
         <NextIntlClientProvider>
-          <SiteMasthead
-            appearance="application"
+          <Masthead
             chrome={{ name: SITE.title, tagline: nav("beta"), footerNote: footer("note") }}
-            navItems={[]}
-            currentPath=""
+            navItems={[{ path: ROUTES.tables, label: nav("tables"), order: 1 }]}
             mainId="main"
             skipLabel={nav("skip")}
-            Link={Link}
             brand={
               <>
                 {SITE.title}
