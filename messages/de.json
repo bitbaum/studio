@@ -8,7 +8,8 @@
     "label": "Hauptnavigation",
     "account": "Dein Konto",
     "signIn": "Anmelden",
-    "language": "Sprache"
+    "language": "Sprache",
+    "tables": "Tische"
   },
   "Footer": {
     "label": "Über diese Website",
@@ -189,5 +190,148 @@
     "lead": "Notizen, Entscheidungen und Neuigkeiten der Menschen, die dieses Produkt entwickeln.",
     "empty": "Es wurden noch keine Beiträge veröffentlicht.",
     "back": "Zurück zum Journal"
+  },
+  "Dictation": {
+    "voice": "Sprechen",
+    "stop": "Stopp",
+    "cancel": "Aufnahme verwerfen",
+    "confirm": "Aufnahme übernehmen",
+    "transcribing": "Wird aufgeschrieben…",
+    "listening": "Ich höre zu…",
+    "retry": "Nochmals versuchen",
+    "dismiss": "Schliessen",
+    "problem": {
+      "mic": "Das Mikrofon ist gesperrt. Erlaube es im Browser für diese Seite.",
+      "silence": "Es war nichts zu hören. Versuch es nochmals, etwas näher.",
+      "unavailable": "Sprechen geht hier gerade nicht. Du kannst tippen.",
+      "busy": "Gerade zu viel auf einmal. Versuch es gleich nochmals."
+    }
+  },
+  "Tables": {
+    "title": "Eine Frage. Jeder antwortet für sich.",
+    "lede": "Zwei bis fünf Leute, je eine Minute, laut gesprochen. Dann werden eure Stimmen zu einem Stück geschnitten, das niemand von euch geschrieben hat.",
+    "steps": {
+      "one": "Wähl eine Frage und schick deinen Freunden den Link.",
+      "two": "Jeder antwortet allein. Noch hört niemand die anderen.",
+      "three": "Die KI schneidet es zusammen. Sie fügt kein Wort hinzu: Alle sind von euch."
+    },
+    "signIn": "Anmelden und einen Tisch eröffnen",
+    "guests": "Deine Freunde brauchen kein Konto, nur den Link.",
+    "mine": "Deine Tische",
+    "status": {
+      "open": "wartet",
+      "cutting": "wird geschnitten",
+      "done": "bereit zum Hören",
+      "stopped": "nicht geschnitten"
+    },
+    "questions": {
+      "hurting": "Was tut dir weh?",
+      "going": "Wohin gehst du?",
+      "notSaying": "Was sagst du nicht?",
+      "home": "Woher kommst du?",
+      "lastTime": "Wann war das letzte Mal?",
+      "wrong": "Worin hast du dich geirrt?"
+    },
+    "tones": {
+      "gentle": {
+        "name": "Sanft",
+        "note": "Ehrlich, aber Grausames bleibt draussen."
+      },
+      "dark": {
+        "name": "Dunkel",
+        "note": "Nichts wird abgemildert, niemand wird getröstet."
+      },
+      "raw": {
+        "name": "Roh 18+",
+        "note": "Wut, Schmutz und Sex bleiben, wie sie gesagt wurden."
+      }
+    },
+    "forms": {
+      "poem": "Gedicht",
+      "scene": "Szene",
+      "strange": "Seltsam"
+    },
+    "open": {
+      "question": "Die Frage",
+      "own": "Eigene Frage",
+      "ownPlaceholder": "Was würdest du beim Essen nie fragen?",
+      "tone": "Wie weit es geht",
+      "seats": "Wie viele Leute, mit dir",
+      "submit": "Tisch eröffnen"
+    },
+    "name": "Wie die anderen dich nennen",
+    "adult": "Ich bin 18 oder älter.",
+    "invitation": "Du bist an einen Tisch eingeladen",
+    "invited": "Du hast eine Minute, um laut zu antworten, für dich allein. Haben alle geantwortet, werden eure Stimmen zu einem Stück, und ihr hört es alle.",
+    "sit": "Platz nehmen",
+    "around": "{count, plural, one {# Person am Tisch} other {# Personen am Tisch}}",
+    "waiting": "{spoke} von {seats} haben gesprochen.",
+    "invite": "Link schicken",
+    "copied": "Link kopiert",
+    "startNow": "{count, plural, other {Mit den # beginnen, die gesprochen haben}}",
+    "speakAgain": "Meine Antwort ändern",
+    "cutting": "Alle haben gesprochen. Eure Worte werden zusammengeschnitten, das dauert etwa eine Minute.",
+    "failed": "Der Schnitt hat diesmal nicht geklappt. Alles Gesagte ist noch da.",
+    "spent": "Der Schnitt ist an diesem Tisch zu oft misslungen. Eröffnet einen neuen, um es nochmals zu versuchen.",
+    "tryAgain": "Nochmals schneiden",
+    "stopped": "Dieser Tisch wurde nicht geschnitten. Etwas klang nach einer Drohung, drängte jemanden dazu, sich etwas anzutun, oder war sexuell über ein Kind. Niemand sonst hat gesehen oder gehört, was gesagt wurde.",
+    "another": "Neuen Tisch eröffnen",
+    "keep": "Behalten",
+    "help": "Wenn es mehr weh tut, als du tragen kannst, sprich jetzt mit jemandem. In der Schweiz <swiss>Telefon 143</swiss>, anderswo <lines>eine Nummer in deinem Land</lines>.",
+    "close": {
+      "ask": "Diesen Tisch löschen",
+      "what": "Alle Aufnahmen, alle Worte und das Stück werden gelöscht, für alle. Das lässt sich nicht rückgängig machen.",
+      "yes": "Löschen"
+    },
+    "leave": {
+      "ask": "Gehen und meine Stimme zurücknehmen",
+      "what": "Deine Aufnahme und deine Worte werden gelöscht, und auch das Stück, in dem sie vorkommen. Die anderen behalten ihre eigenen.",
+      "yes": "Gehen"
+    },
+    "speak": {
+      "start": "Antippen und antworten",
+      "stop": "Stopp",
+      "recording": "Antippen, wenn du fertig bist",
+      "listening": "Wird aufgeschrieben…",
+      "blocked": "Das Mikrofon ist gesperrt. Erlaube es im Browser für diese Seite und tippe nochmals.",
+      "cannot": "Dieser Browser kann nicht aufnehmen. Du kannst deine Antwort schreiben.",
+      "rule": "Bis zu einer Minute, in jeder Sprache. Die anderen bekommen nie deine Aufnahme. Sie bekommen das Stück, mit dem, was darin von dir ist.",
+      "write": "Ich kann gerade nicht reden, ich schreibe",
+      "talk": "Lieber sprechen",
+      "check": "Das wurde verstanden. Korrigiere es, wenn ein Wort nicht stimmt.",
+      "yours": "Deine Aufnahme",
+      "words": "Deine Antwort",
+      "yes": "Das habe ich gesagt",
+      "again": "Nochmals sprechen"
+    },
+    "piece": {
+      "ways": "Drei Schnitte",
+      "play": "Abspielen",
+      "pause": "Pause",
+      "ready": "{seconds} Sekunden. Drück auf Play.",
+      "yours": "Jedes Wort ist von euch, in euren eigenen Stimmen.",
+      "typed": "Jedes Wort ist von euch. Es wurde geschrieben, darum ist es still.",
+      "read": "Lieber lesen",
+      "noSound": "Der Ton wurde nicht geladen. Drück nochmals auf Play.",
+      "best": "Das ist es",
+      "chosenBy": "Gewählt von {names}",
+      "private": "Nur die Leute an diesem Tisch können es hören."
+    },
+    "problems": {
+      "rate_limited": "Das war viel in kurzer Zeit. Versuch es später nochmals.",
+      "too_many_tables": "Du hast 50 Tische. Lösch einen, um einen neuen zu eröffnen.",
+      "adults_only": "Dieser Tisch ist für Leute ab 18.",
+      "gone": "Diesen Tisch gibt es nicht mehr.",
+      "full": "An diesem Tisch sind alle Plätze besetzt.",
+      "started": "An diesem Tisch hat es schon begonnen.",
+      "silence": "Es war nichts zu hören. Versuch es nochmals, etwas näher.",
+      "too_short": "Sag mindestens drei Wörter.",
+      "too_long": "Das ist länger als eine Minute.",
+      "busy": "Gerade ist zu viel los. Versuch es gleich nochmals.",
+      "not_ready": "Zuerst müssen zwei gesprochen haben.",
+      "offline": "Keine Verbindung. Versuch es nochmals.",
+      "unknown": "Das hat nicht geklappt. Versuch es nochmals."
+    },
+    "teaser": "Neu: Setz dich mit Freunden an einen Tisch und lass aus euren Stimmen ein Stück werden."
   }
 }

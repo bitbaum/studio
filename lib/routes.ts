@@ -4,10 +4,13 @@ export const ROUTES = {
   signIn: "/sign-in",
   signUp: "/sign-up",
   account: "/account",
+  tables: "/tables",
   blog: "/blog",
   roadmap: "/roadmap",
   changelog: "/changelog",
 } as const;
+
+export const tablePath = (id: string): string => `${ROUTES.tables}/${id}`;
 
 export type Route = (typeof ROUTES)[keyof typeof ROUTES];
 

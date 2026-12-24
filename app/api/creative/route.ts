@@ -7,6 +7,7 @@ import { creativeBriefSchema, creativeSystemPrompt, readCreativeDraft } from "@/
 import { limits, tooMany } from "@/lib/limits";
 import { loadOwnModel } from "@/lib/own-model";
 import { SITE } from "@/lib/site";
+import { addressKey } from "@/lib/tables/http";
 
 export const dynamic = "force-dynamic";
 
@@ -34,8 +35,7 @@ function parseJsonLoose(raw: string): unknown {
 
 function clientKey(request: Request, userId: string | undefined): string {
   if (userId) return `creative:${userId}`;
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anon";
-  return `creative:ip:${forwarded}`;
+  return `creative:${addressKey(request)}`;
 }
 
 export async function POST(request: Request) {

@@ -4,8 +4,12 @@
       "package": "@bitbaum/sitekit",
       "bindings": [
         {
+          "file": "components/Masthead.tsx",
+          "symbols": ["SiteMasthead"]
+        },
+        {
           "file": "app/[locale]/layout.tsx",
-          "symbols": ["SiteMasthead", "SiteFooter"]
+          "symbols": ["SiteFooter"]
         }
       ]
     },
@@ -57,6 +61,14 @@
         {
           "file": "components/chat/SharedChat.tsx",
           "symbols": ["ChatThread", "ChatStarters", "Composer"]
+        },
+        {
+          "file": "components/tables/Speak.tsx",
+          "symbols": ["useVoiceRecording"]
+        },
+        {
+          "file": "components/tables/Dictate.tsx",
+          "symbols": ["DictationField"]
         }
       ]
     }

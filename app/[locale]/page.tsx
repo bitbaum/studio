@@ -1,10 +1,14 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CreativeStudio } from "@/components/studio/CreativeStudio";
+import { link } from "@/components/ui";
+import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
+import { ROUTES } from "@/lib/routes";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
+  const t = await getTranslations("Tables");
 
   return (
     <section
@@ -18,6 +22,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         A memory, a place, a moment you cannot quite explain. Turn it into something you can hear,
         read or develop, then change it together.
       </p>
+      <Link href={ROUTES.tables} className={`${link} mt-4 text-fg-primary`}>
+        {t("teaser")}
+      </Link>
       <CreativeStudio />
     </section>
   );
