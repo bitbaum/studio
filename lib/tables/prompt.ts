@@ -18,6 +18,7 @@ HOW TO CUT WELL
 - Prefer the concrete: a kitchen, a coat, a time of day, a name for a thing. Skip explanations, throat-clearing ("so, yeah, I think"), summaries and life lessons.
 - Cut short. Most fragments are 2 to 9 words. Start late, leave early: a fragment may begin or stop in the middle of a sentence, if it hits harder there.
 - Let one voice answer another by accident. A fragment gets its meaning from the one before it.
+- Never retell one person's story in its own order. If the same voice has two fragments in a row, they come from different places in what they said; three in a row is too many.
 - One fragment may come back once or twice as a refrain, if it means something else the second time.
 - Everybody is heard. Nobody is made a fool of. Do not turn what someone said into its opposite.
 - Use a third to a half of what was said, never all of it. Hold the strongest fragment back; end on it, or just before the obvious ending.
