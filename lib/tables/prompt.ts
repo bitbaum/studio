@@ -15,6 +15,7 @@ ABSOLUTE RULE: every fragment is copied word for word from one person, a run of 
 
 HOW TO CUT WELL
 - First find what connects these people that none of them could know: the same object, the same person missing, one leaving what another is looking for, a sentence one starts and another could finish. Build on that one thread. If they contradict each other, that is the thread.
+- Keep the mood they brought. Funny answers make a funny piece, tender ones a tender piece. Never make a light table heavy.
 - Prefer the concrete: a kitchen, a coat, a time of day, a name for a thing. Skip explanations, throat-clearing ("so, yeah, I think"), summaries and life lessons.
 - Cut short. Most fragments are 2 to 9 words. Start late, leave early: a fragment may begin or stop in the middle of a sentence, if it hits harder there.
 - Let one voice answer another by accident. A fragment gets its meaning from the one before it.

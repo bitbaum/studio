@@ -230,7 +230,19 @@
       "notSaying": "What are you not saying?",
       "home": "Where are you coming from?",
       "lastTime": "When was the last time?",
-      "wrong": "What did you get wrong?"
+      "wrong": "What did you get wrong?",
+      "childBelief": "What did you believe as a child?",
+      "bestLie": "What’s the best lie you ever told?",
+      "laugh": "What made you laugh last?",
+      "dream": "What did you dream?",
+      "steal": "What would you steal?",
+      "keep": "What will you never throw away?",
+      "stranger": "Which stranger do you still think about?",
+      "ate": "What’s the best thing you ever ate?",
+      "night": "What happens at three in the morning?",
+      "ninety": "What will you be like at ninety?",
+      "abolish": "What should not exist?",
+      "smell": "What does home smell like?"
     },
     "tones": {
       "gentle": {
@@ -252,12 +264,13 @@
       "strange": "Strange"
     },
     "open": {
-      "question": "The question",
-      "own": "My own question",
+      "question": "Ask anything",
       "ownPlaceholder": "What would you never ask at dinner?",
       "tone": "How far it goes",
       "seats": "How many people, with you",
-      "submit": "Open the table"
+      "submit": "Open the table",
+      "ideas": "Or take one of these",
+      "more": "Other ideas"
     },
     "name": "What the others call you",
     "adult": "I am 18 or older.",

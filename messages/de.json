@@ -230,7 +230,19 @@
       "notSaying": "Was sagst du nicht?",
       "home": "Woher kommst du?",
       "lastTime": "Wann war das letzte Mal?",
-      "wrong": "Worin hast du dich geirrt?"
+      "wrong": "Worin hast du dich geirrt?",
+      "childBelief": "Was hast du als Kind geglaubt?",
+      "bestLie": "Was war deine beste Lüge?",
+      "laugh": "Worüber hast du zuletzt gelacht?",
+      "dream": "Was hast du geträumt?",
+      "steal": "Was würdest du stehlen?",
+      "keep": "Was wirfst du nie weg?",
+      "stranger": "An welche fremde Person denkst du noch heute?",
+      "ate": "Was war das Beste, das du je gegessen hast?",
+      "night": "Was passiert um drei Uhr morgens?",
+      "ninety": "Wie wirst du mit neunzig sein?",
+      "abolish": "Was sollte es nicht geben?",
+      "smell": "Wonach riecht dein Zuhause?"
     },
     "tones": {
       "gentle": {
@@ -252,12 +264,13 @@
       "strange": "Seltsam"
     },
     "open": {
-      "question": "Die Frage",
-      "own": "Eigene Frage",
+      "question": "Frag irgendetwas",
       "ownPlaceholder": "Was würdest du beim Essen nie fragen?",
       "tone": "Wie weit es geht",
       "seats": "Wie viele Leute, mit dir",
-      "submit": "Tisch eröffnen"
+      "submit": "Tisch eröffnen",
+      "ideas": "Oder nimm eine davon",
+      "more": "Andere Ideen"
     },
     "name": "Wie die anderen dich nennen",
     "adult": "Ich bin 18 oder älter.",

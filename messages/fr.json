@@ -230,7 +230,19 @@
       "notSaying": "Qu’est-ce que tu ne dis pas ?",
       "home": "D’où viens-tu ?",
       "lastTime": "C’était quand, la dernière fois ?",
-      "wrong": "En quoi t’es-tu trompé ?"
+      "wrong": "En quoi t’es-tu trompé ?",
+      "childBelief": "À quoi croyais-tu enfant ?",
+      "bestLie": "Quel est ton plus beau mensonge ?",
+      "laugh": "Qu’est-ce qui t’a fait rire en dernier ?",
+      "dream": "De quoi as-tu rêvé ?",
+      "steal": "Que volerais-tu ?",
+      "keep": "Que ne jetteras-tu jamais ?",
+      "stranger": "À quel inconnu penses-tu encore ?",
+      "ate": "Quelle est la meilleure chose que tu aies mangée ?",
+      "night": "Que se passe-t-il à trois heures du matin ?",
+      "ninety": "Comment seras-tu à quatre-vingt-dix ans ?",
+      "abolish": "Qu’est-ce qui ne devrait pas exister ?",
+      "smell": "Quelle odeur a ta maison ?"
     },
     "tones": {
       "gentle": {
@@ -252,12 +264,13 @@
       "strange": "Étrange"
     },
     "open": {
-      "question": "La question",
-      "own": "Ma propre question",
+      "question": "Demande ce que tu veux",
       "ownPlaceholder": "Que ne demanderais-tu jamais à table ?",
       "tone": "Jusqu’où on va",
       "seats": "Combien de personnes, avec toi",
-      "submit": "Ouvrir la table"
+      "submit": "Ouvrir la table",
+      "ideas": "Ou prends une de celles-ci",
+      "more": "D’autres idées"
     },
     "name": "Comment les autres t’appellent",
     "adult": "J’ai 18 ans ou plus.",

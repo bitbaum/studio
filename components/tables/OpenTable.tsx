@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { button, card, errorText, input, label } from "@/components/ui";
+import { button, card, errorText, input, label, link } from "@/components/ui";
 import { useRouter } from "@/i18n/navigation";
 import { call } from "@/lib/call";
 import { tablePath } from "@/lib/routes";
@@ -11,7 +11,7 @@ import {
   MIN_SEATS,
   NAME_MAX,
   QUESTION_MAX,
-  QUESTIONS,
+  IDEAS,
   TONES,
   type QuestionKey,
   type Tone,
@@ -26,19 +26,23 @@ const chip = (active: boolean) =>
       : "border-default text-fg-secondary hover:bg-surface-hover hover:text-fg-primary"
   }`;
 
-export function OpenTable({ myName }: { myName: string }) {
+/** `ideas`: the questions on offer, shuffled by the server for this visit. */
+export function OpenTable({ myName, ideas }: { myName: string; ideas: QuestionKey[] }) {
   const t = useTranslations("Tables");
   const locale = useLocale();
   const router = useRouter();
-  const [asked, setAsked] = useState<QuestionKey | "own">(QUESTIONS[0]);
+  const [asked, setAsked] = useState<QuestionKey | null>(null);
+  const [page, setPage] = useState(0);
+  const from = (page * IDEAS) % ideas.length;
+  const shown = ideas.slice(from, from + IDEAS);
   const [own, setOwn] = useState("");
-  const [tone, setTone] = useState<Tone>("dark");
+  const [tone, setTone] = useState<Tone>("gentle");
   const [seats, setSeats] = useState(3);
   const [name, setName] = useState(myName);
   const [adult, setAdult] = useState(false);
   const { busy, failed, run } = useTask();
   const ready =
-    name.trim() && (asked !== "own" || own.trim().length >= 3) && (tone !== "raw" || adult);
+    name.trim() && (asked !== null || own.trim().length >= 3) && (tone !== "raw" || adult);
 
   return (
     <form
@@ -48,8 +52,8 @@ export function OpenTable({ myName }: { myName: string }) {
         void run(async () => {
           const response = await call("/api/tables", "POST", {
             name,
-            questionKey: asked === "own" ? null : asked,
-            question: asked === "own" ? own : null,
+            questionKey: asked,
+            question: asked === null ? own : null,
             tone,
             seats,
             locale,
@@ -59,35 +63,49 @@ export function OpenTable({ myName }: { myName: string }) {
         });
       }}
     >
-      <fieldset>
-        <legend className={label}>{t("open.question")}</legend>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {[...QUESTIONS, "own" as const].map((key) => (
-            <label key={key} className={chip(asked === key)}>
-              <input
-                type="radio"
-                name="question"
-                className="sr-only"
-                checked={asked === key}
-                onChange={() => setAsked(key)}
-              />
-              {key === "own" ? t("open.own") : t(`questions.${key}`)}
-            </label>
-          ))}
-        </div>
-        {asked === "own" && (
-          <div className="mt-3">
-            <Dictate
-              ariaLabel={t("open.own")}
-              placeholder={t("open.ownPlaceholder")}
-              multiline={false}
-              value={own}
-              onValueChange={setOwn}
-              maxLength={QUESTION_MAX}
-            />
+      <div>
+        <Dictate
+          label={t("open.question")}
+          placeholder={t("open.ownPlaceholder")}
+          multiline={false}
+          value={own}
+          onValueChange={(next) => {
+            setOwn(next);
+            setAsked(null);
+          }}
+          maxLength={QUESTION_MAX}
+        />
+        <fieldset className="mt-5">
+          <legend className="text-sm text-fg-secondary">{t("open.ideas")}</legend>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {shown.map((key) => (
+              <label key={key} className={chip(asked === key)}>
+                <input
+                  type="radio"
+                  name="question"
+                  className="sr-only"
+                  checked={asked === key}
+                  onChange={() => {
+                    setAsked(key);
+                    setOwn("");
+                  }}
+                />
+                {t(`questions.${key}`)}
+              </label>
+            ))}
           </div>
-        )}
-      </fieldset>
+        </fieldset>
+        <button
+          type="button"
+          className={`${link} mt-2`}
+          onClick={() => {
+            setPage(page + 1);
+            setAsked(null);
+          }}
+        >
+          {t("open.more")}
+        </button>
+      </div>
 
       <fieldset>
         <legend className={label}>{t("open.tone")}</legend>
