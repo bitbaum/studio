@@ -5,7 +5,7 @@
       "bindings": [
         {
           "file": "components/Masthead.tsx",
-          "symbols": ["SiteMasthead"]
+          "symbols": ["SiteMasthead", "SiteTabBar"]
         },
         {
           "file": "app/[locale]/layout.tsx",
@@ -23,11 +23,15 @@
         {
           "file": "components/auth/SignInForm.tsx",
           "symbols": ["SharedSignInForm"]
+        },
+        {
+          "file": "components/Masthead.tsx",
+          "symbols": ["AccountControl"]
         }
       ]
     },
     "publishing": {
-      "package": "bip-kit",
+      "package": "@bitbaum/bip-kit",
       "surfaces": [
         "app/[locale]/roadmap/page.tsx",
         "app/[locale]/changelog/page.tsx",
@@ -36,7 +40,7 @@
       "bindings": [
         {
           "file": "components/DevelopmentRecords.tsx",
-          "symbols": ["DevelopmentPage"]
+          "symbols": ["RoadmapTrail", "ChangeAdvances"]
         },
         {
           "file": "app/[locale]/blog/[slug]/page.tsx",
@@ -59,18 +63,19 @@
           "file": "app/globals.css"
         },
         {
-          "file": "components/chat/SharedChat.tsx",
-          "symbols": ["ChatThread", "ChatStarters", "Composer"]
+          "file": "components/chat/StudioChat.tsx",
+          "symbols": ["ChatApp"]
         },
         {
           "file": "components/tables/Speak.tsx",
           "symbols": ["useVoiceRecording"]
         },
         {
-          "file": "components/tables/Dictate.tsx",
+          "file": "components/Dictate.tsx",
           "symbols": ["DictationField"]
         }
-      ]
+      ],
+      "surfaces": ["app/[locale]/chat/page.tsx"]
     }
   },
   "experience": {

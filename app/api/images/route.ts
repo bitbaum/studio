@@ -4,6 +4,7 @@ import { drawAndStore, IMAGE_PROMPT_LIMITS, imageRouteFor } from "@/lib/creative
 import { limits, tooMany } from "@/lib/limits";
 import { loadOwnModel, readOwnModel } from "@/lib/own-model";
 import { SITE } from "@/lib/site";
+import { refuse } from "@/lib/tables/http";
 
 /**
  * GET: can this person draw (an own key from a vendor that makes images)?
@@ -34,19 +35,13 @@ export async function POST(request: Request) {
   const limited = limits.images.check(`images:${user.id}`);
   if (!limited.allowed) return tooMany(limited);
   const parsed = Body.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) {
-    return Response.json(
-      { error: `Describe the image in at least ${IMAGE_PROMPT_LIMITS.min} characters.` },
-      { status: 400 },
-    );
-  }
+  if (!parsed.success) return refuse("too_short", 400);
   const own = await loadOwnModel(user.id).catch(() => null);
   const result = await drawAndStore(user.id, own, parsed.data.prompt);
   if (!result.ok) {
-    return Response.json(
-      { error: result.error, code: result.code },
-      { status: result.code === "NO_IMAGE_KEY" ? 400 : 502 },
-    );
+    return result.code === "NO_IMAGE_KEY"
+      ? refuse("no_image_key", 400)
+      : refuse("image_failed", 502);
   }
   return Response.json({ url: `${SITE.url}/api/images/${result.id}` });
 }

@@ -1,22 +1,23 @@
 "use client";
-import { CREATIVE_FORMS } from "@/lib/creative/brief";
+import { useFormatter, useTranslations } from "next-intl";
 import type { CreativeStudioState } from "./useCreativeStudio";
-
-const when = (iso: string) => {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime())
-    ? ""
-    : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(d);
-};
 
 /** Every work kept here. Opening one puts its brief back on the left. */
 export function WorksList({ studio }: { studio: CreativeStudioState }) {
+  const t = useTranslations("Studio");
+  const format = useFormatter();
+  const when = (iso: string) => {
+    const day = new Date(iso);
+    return Number.isNaN(day.getTime())
+      ? null
+      : format.dateTime(day, { dateStyle: "medium", timeStyle: "short" });
+  };
   const { works, current } = studio;
   if (works.length < 2) return null;
   return (
     <section aria-labelledby="studio-works" className="mt-8">
       <h2 id="studio-works" className="font-display text-lg font-semibold text-fg-primary">
-        Your works <span className="font-normal text-fg-tertiary">({works.length})</span>
+        {t("works")} <span className="font-normal text-fg-tertiary">({works.length})</span>
       </h2>
       <ul className="mt-3 divide-y divide-subtle overflow-hidden rounded-xl border border-subtle bg-surface-raised">
         {works.map((work) => {
@@ -35,18 +36,23 @@ export function WorksList({ studio }: { studio: CreativeStudioState }) {
               >
                 <span className="block truncate font-medium">{work.draft.title}</span>
                 <span className="block text-xs text-fg-tertiary">
-                  {CREATIVE_FORMS[work.form].label}
-                  {work.parentId ? " · revision" : ""} · {when(work.createdAt)}
+                  {[
+                    t(`forms.${work.form}.name`),
+                    work.parentId && t("revision"),
+                    when(work.createdAt),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </span>
               </button>
               <button
                 type="button"
-                aria-label={`Delete ${work.draft.title}`}
+                aria-label={t("delete", { title: work.draft.title })}
                 disabled={studio.busy}
                 onClick={() => {
-                  const question = studio.signedIn
-                    ? `Delete “${work.draft.title}”? It is removed from your account on every device.`
-                    : `Delete “${work.draft.title}”? It is only on this device.`;
+                  const question = t(studio.signedIn ? "deleteEverywhere" : "deleteHere", {
+                    title: work.draft.title,
+                  });
                   if (window.confirm(question)) studio.removeWork(work.id);
                 }}
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-fg-tertiary hover:text-fg-primary"

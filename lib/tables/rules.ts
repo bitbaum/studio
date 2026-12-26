@@ -34,8 +34,30 @@ export const MAX_ATTEMPTS = 6;
 /** A cut that has not finished by now was lost with its server; it may be asked again. */
 export const CUT_STALE_MS = 4 * 60_000;
 
-/** The questions on offer. The words are in messages; a person may also ask their own. */
-export const QUESTIONS = ["hurting", "going", "notSaying", "home", "lastTime", "wrong"] as const;
+/** Ideas for a question, light and heavy. The words are in messages. The host's own
+ * question comes first on the page; these are for whoever has none. */
+export const QUESTIONS = [
+  "childBelief",
+  "bestLie",
+  "laugh",
+  "dream",
+  "steal",
+  "keep",
+  "stranger",
+  "ate",
+  "night",
+  "ninety",
+  "abolish",
+  "smell",
+  "going",
+  "notSaying",
+  "home",
+  "lastTime",
+  "wrong",
+  "hurting",
+] as const;
+/** How many ideas are shown at once; a different handful each time. */
+export const IDEAS = 6;
 export type QuestionKey = (typeof QUESTIONS)[number];
 
 /** How far the table goes, chosen before anyone sits down. `raw` is for adults. */
