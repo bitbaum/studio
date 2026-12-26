@@ -7,7 +7,7 @@ import { toLocale } from "@/i18n/routing";
 import { getSession } from "@/lib/auth/session";
 import { isDatabaseConfigured } from "@/lib/db/client";
 import { ROUTES, tablePath } from "@/lib/routes";
-import { NAME_MAX, type QuestionKey, type TableStatus } from "@/lib/tables/rules";
+import { NAME_MAX, QUESTIONS, type QuestionKey, type TableStatus } from "@/lib/tables/rules";
 import { tablesOf } from "@/lib/tables/store";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -18,6 +18,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     namespace: "Tables",
   });
   return { title: t("title"), description: t("lede") };
+}
+
+/** Rendered per request, so nobody is always offered the same first question. */
+function shuffled<T>(list: readonly T[]): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
 }
 
 export default async function TablesPage({ params }: Props) {
@@ -40,7 +50,10 @@ export default async function TablesPage({ params }: Props) {
         </ol>
       </header>
       {session ? (
-        <OpenTable myName={(session.user.name ?? "").slice(0, NAME_MAX)} />
+        <OpenTable
+          myName={(session.user.name ?? "").slice(0, NAME_MAX)}
+          ideas={shuffled(QUESTIONS)}
+        />
       ) : (
         <div className="grid justify-items-start gap-3">
           <Link

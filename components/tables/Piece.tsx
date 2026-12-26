@@ -59,6 +59,7 @@ function Cut({
   refresh: () => Promise<void>;
 }) {
   const t = useTranslations("Tables");
+  const problem = useTranslations("Problems");
   const player = useCutPlayer(`/api/tables/${table.id}/cut?form=${cut.form}`);
   const [read, setRead] = useState(false);
   const vote = useTask();
@@ -169,7 +170,7 @@ function Cut({
       </div>
       {vote.failed && (
         <p role="alert" className={errorText}>
-          {t(`problems.${vote.failed}`)}
+          {problem(vote.failed)}
         </p>
       )}
       <p className="mb-0 text-sm text-fg-tertiary">{t("piece.private")}</p>

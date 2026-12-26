@@ -1,10 +1,8 @@
-import { ChainExhaustedError, complete, createHealthTracker, type Env } from "@bitbaum/ai-kit";
-import { byokChain } from "@bitbaum/ai-kit/byok";
+import { ChainExhaustedError, complete } from "@bitbaum/ai-kit";
 import { createTranslator } from "next-intl";
 import { toLocale } from "@/i18n/routing";
-import { freeLinks } from "@/lib/ai";
+import { servedBy } from "@/lib/ai";
 import { loadOwnModel } from "@/lib/own-model";
-import { SITE } from "@/lib/site";
 import de from "@/messages/de.json";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
@@ -14,7 +12,6 @@ import type { QuestionKey, Tone } from "./rules";
 import { finishCut, type CutJob } from "./store";
 
 const MESSAGES = { en, de, fr };
-const health = createHealthTracker();
 
 export function questionText(
   row: { questionKey: string | null; question: string | null },
@@ -39,19 +36,12 @@ export async function runCut(job: CutJob, fetchImpl?: typeof fetch): Promise<voi
   let reading: Reading | null = null;
   try {
     const own = await loadOwnModel(table.hostUserId).catch(() => null);
-    const route: {
-      chain: ReturnType<typeof freeLinks>;
-      env: Env;
-      extraHeaders?: Record<string, string>;
-    } = own
-      ? byokChain(own, { url: SITE.url, title: SITE.title })
-      : { chain: freeLinks(process.env), env: process.env };
-    if (route.chain.length > 0) {
+    const served = servedBy(process.env, own);
+    if (served) {
       const messages = cutMessages(questionText(table, table.locale), table.tone as Tone, speakers);
       for (let round = 0; round < 2 && !reading; round++) {
         const answer = await complete({
-          ...route,
-          health: own ? undefined : health,
+          ...served,
           feature: "tables-cut",
           messages,
           maxTokens: 4_000,

@@ -9,7 +9,20 @@
     "account": "Your account",
     "signIn": "Sign in",
     "language": "Language",
-    "tables": "Tables"
+    "create": "Create",
+    "tables": "Tables",
+    "chat": "Chat",
+    "about": "About",
+    "open": "Menu",
+    "close": "Close",
+    "settings": "Settings",
+    "signingOut": "Signing out…",
+    "signOutFailed": "That did not work. You are still signed in.",
+    "page": {
+      "roadmap": "What comes next",
+      "changelog": "What is new",
+      "privacy": "What we keep, and what we do not"
+    }
   },
   "Footer": {
     "label": "About this site",
@@ -17,45 +30,30 @@
     "changelog": "Changelog",
     "source": "Source code",
     "note": "Developed in public. Inspect the work and follow its progress.",
-    "journal": "Journal"
-  },
-  "Home": {
-    "waiting": "is waiting for its first page.",
-    "lede": "Everything underneath already runs: accounts, languages, security and the pipeline that ships each change. What is missing is the part only its owner can decide — what this should say, and who it should say it to.",
-    "build": "Build this with Loki",
-    "createAccount": "Create an account",
-    "yourAccount": "Your account",
-    "followOnOrangecat": "Follow it on OrangeCat",
-    "points": {
-      "private": {
-        "title": "Private by default",
-        "body": "No real name needed, no trackers, and nothing you write leaves this site unless you send it."
-      },
-      "accounts": {
-        "title": "Your way in",
-        "body": "A password, a passkey, a link by email — or one click with an account you already have."
-      },
-      "languages": {
-        "title": "Three languages",
-        "body": "English, German and French, chosen from your browser and switchable on every page."
-      }
-    },
-    "widget": "You can also change it from here. Point at anything on this page, say what is wrong, and it becomes a pull request — the same one an agent would open."
+    "journal": "Journal",
+    "privacy": "Privacy"
   },
   "Records": {
     "roadmap": "Roadmap",
     "changelog": "Changelog",
-    "home": "Home",
-    "profile": "Profile on Loki",
-    "beta": "Beta",
-    "source": "Source",
-    "unavailable": "The record could not be loaded just now.",
-    "emptyRoadmap": "Nothing is planned yet.",
-    "emptyChangelog": "Nothing has changed yet.",
-    "progress": "Progress",
-    "target": "Target",
+    "source": "What is planned is a direction, not a promise.",
     "englishOnly": "The records are kept in English, in the words they were written in.",
-    "readFile": "Read it directly in the repository:"
+    "label": "Plans and changes",
+    "roadmapLede": "What we are building, in the order we are building it.",
+    "changelogLede": "What changed for you, newest first.",
+    "steps": "{done} of {all} done",
+    "phase": {
+      "now": "Now",
+      "next": "Next",
+      "later": "Later",
+      "shipped": "Done"
+    },
+    "deliveredIn": "Delivered",
+    "advances": "On the roadmap",
+    "trail": "Steps",
+    "noRecord": "No change recorded yet",
+    "stepDone": "done",
+    "stepOpen": "open"
   },
   "Auth": {
     "signIn": "Sign in",
@@ -204,7 +202,9 @@
       "mic": "The microphone is blocked. Allow it for this site in your browser.",
       "silence": "Nothing was heard. Try again, a little closer.",
       "unavailable": "Speaking does not work here right now. You can type.",
-      "busy": "Too much at once. Try again in a moment."
+      "busy": "Too much at once. Try again in a moment.",
+      "fileTooLarge": "That was too long. Say it in two parts.",
+      "signIn": "Sign in first, then you can speak."
     }
   },
   "Tables": {
@@ -230,7 +230,19 @@
       "notSaying": "What are you not saying?",
       "home": "Where are you coming from?",
       "lastTime": "When was the last time?",
-      "wrong": "What did you get wrong?"
+      "wrong": "What did you get wrong?",
+      "childBelief": "What did you believe as a child?",
+      "bestLie": "What’s the best lie you ever told?",
+      "laugh": "What made you laugh last?",
+      "dream": "What did you dream?",
+      "steal": "What would you steal?",
+      "keep": "What will you never throw away?",
+      "stranger": "Which stranger do you still think about?",
+      "ate": "What’s the best thing you ever ate?",
+      "night": "What happens at three in the morning?",
+      "ninety": "What will you be like at ninety?",
+      "abolish": "What should not exist?",
+      "smell": "What does home smell like?"
     },
     "tones": {
       "gentle": {
@@ -252,12 +264,13 @@
       "strange": "Strange"
     },
     "open": {
-      "question": "The question",
-      "own": "My own question",
+      "question": "Ask anything",
       "ownPlaceholder": "What would you never ask at dinner?",
       "tone": "How far it goes",
       "seats": "How many people, with you",
-      "submit": "Open the table"
+      "submit": "Open the table",
+      "ideas": "Or take one of these",
+      "more": "Other ideas"
     },
     "name": "What the others call you",
     "adult": "I am 18 or older.",
@@ -268,7 +281,7 @@
     "waiting": "{spoke} of {seats} have spoken.",
     "invite": "Send the link",
     "copied": "Link copied",
-    "startNow": "{count, plural, other {Start with the # who have spoken}}",
+    "startNow": "{count, plural, one {Start with the # who has spoken} other {Start with the # who have spoken}}",
     "speakAgain": "Change my answer",
     "cutting": "Everyone has spoken. Your words are being cut together, which takes about a minute.",
     "failed": "The cut did not work this time. Everything you said is still here.",
@@ -316,22 +329,216 @@
       "best": "This one is it",
       "chosenBy": "Chosen by {names}",
       "private": "Only the people at this table can hear it."
+    }
+  },
+  "Chat": {
+    "title": "Chat",
+    "lede": "Talk an idea through with an AI that writes with you, then make a work of what you said.",
+    "empty": "What are you trying to say?",
+    "placeholder": "It starts with…",
+    "footnote": "An AI answers. Chats stay on this device.",
+    "make": "Make a work from what I said",
+    "starter": {
+      "feeling": "I have a feeling and no words for it yet",
+      "stuck": "I’m stuck in the middle of a text",
+      "lines": "Give me three first lines for a song about leaving",
+      "question": "Ask me questions until we find the story"
     },
-    "problems": {
-      "rate_limited": "That was a lot in a short time. Try again later.",
-      "too_many_tables": "You have 50 tables. Delete one to open another.",
-      "adults_only": "This table is for people aged 18 and over.",
-      "gone": "This table no longer exists.",
-      "full": "Every chair at this table is taken.",
-      "started": "This table has already begun.",
-      "silence": "Nothing was heard. Try again, a little closer.",
-      "too_short": "Say at least three words.",
-      "too_long": "That is longer than a minute.",
-      "busy": "Too much is going on right now. Try again in a moment.",
-      "not_ready": "Two people have to speak first.",
-      "offline": "No connection. Try again.",
-      "unknown": "That did not work. Try again."
+    "chats": "Chats",
+    "openChats": "Open your chats",
+    "closeChats": "Close chats",
+    "newChat": "New chat",
+    "more": "More for this chat",
+    "temporary": "Temporary chat",
+    "temporaryNote": "Not saved. Gone when you leave it.",
+    "rename": "Rename",
+    "renameField": "Name of this chat",
+    "delete": "Delete",
+    "deleteAsk": "Delete “{title}”?",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search chats",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "earlier": "Earlier",
+    "noChats": "No chats yet. What you ask is kept here, on this device.",
+    "noMatch": "No chat is called “{query}”.",
+    "loading": "Loading…",
+    "notOpened": "Your chats did not open. Try again.",
+    "notSaved": "That was not saved on this device.",
+    "retry": "Try again",
+    "answering": "Thinking…",
+    "chatActions": "Rename or delete “{title}”",
+    "queued": "Sends when this answer is done",
+    "unqueue": "Do not send “{text}”",
+    "dismiss": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "listen": "Listen",
+    "stop": "Stop",
+    "share": "Share",
+    "stopped": "This was not answered. Try again.",
+    "jump": "Jump to the latest message",
+    "failed": "That did not go through.",
+    "send": "Send",
+    "queue": "Your next question…",
+    "voice": "Speak instead of typing",
+    "voiceStop": "Done",
+    "listening": "Listening…",
+    "transcribing": "Writing it down…",
+    "talk": {
+      "title": "Talk",
+      "listening": "Listening. Tap when you have finished.",
+      "thinking": "Thinking…",
+      "speaking": "Tap to cut in.",
+      "pressListening": "I have finished speaking",
+      "pressSpeaking": "Stop reading and listen to me",
+      "pressThinking": "Waiting for the answer",
+      "end": "End",
+      "again": "Talk again",
+      "silence": "Nothing was heard, so the microphone is closed.",
+      "microphone": "The microphone stopped.",
+      "noAnswer": "No answer came. Your words are in the chat; try again there."
+    }
+  },
+  "Problems": {
+    "rate_limited": "That was a lot in a short time. Try again later.",
+    "too_many_tables": "You have 50 tables. Delete one to open another.",
+    "adults_only": "This table is for people aged 18 and over.",
+    "gone": "This table no longer exists.",
+    "full": "Every chair at this table is taken.",
+    "started": "This table has already begun.",
+    "silence": "Nothing was heard. Try again, a little closer.",
+    "too_short": "Say at least three words.",
+    "too_long": "That is longer than a minute.",
+    "busy": "Too much is going on right now. Try again in a moment.",
+    "not_ready": "Two people have to speak first.",
+    "offline": "No connection. Try again.",
+    "unknown": "That did not work. Try again.",
+    "not_configured": "There is no AI connected here right now. With your own key in your account, it works.",
+    "bad_request": "Something is missing. Describe the feeling in a few words and try again.",
+    "unreadable": "The draft came back broken. Try again.",
+    "no_image_key": "Pictures need your own OpenAI, xAI or OpenRouter key. Add it in your account.",
+    "image_failed": "The picture could not be made. Try again, or change the prompt.",
+    "sign_in_required": "Sign in first."
+  },
+  "Studio": {
+    "title": "Start with a feeling. Find its form.",
+    "lede": "A memory, a place, a moment you cannot quite explain. Turn it into something you can hear or read, then keep changing it.",
+    "toChat": "Talk it through first",
+    "toTables": "Make something with friends",
+    "feeling": "What does it feel like?",
+    "example": "Light sadness in the morning. Early spring in my hometown, walking to school, in love for the first time. They do not feel the same way.",
+    "form": "Give it a form",
+    "forms": {
+      "music": {
+        "name": "Music",
+        "detail": "A short instrumental sketch you can play"
+      },
+      "lyrics": {
+        "name": "Song lyrics",
+        "detail": "Words and structure for a song"
+      },
+      "poem": {
+        "name": "Poem",
+        "detail": "An original poem"
+      },
+      "haiku": {
+        "name": "Haiku",
+        "detail": "A small moment in three lines"
+      },
+      "story": {
+        "name": "Fiction",
+        "detail": "An opening scene, not a whole novel"
+      },
+      "image": {
+        "name": "Artwork",
+        "detail": "A description for a picture, then the picture with your own key"
+      },
+      "film": {
+        "name": "Film",
+        "detail": "A treatment and a sequence of shots"
+      }
     },
-    "teaser": "New: sit down at a table with friends, and let your voices become one piece."
+    "style": "Style or genre (optional)",
+    "stylePlaceholder": "Dream pop, spare piano, magical realism…",
+    "creating": "Creating…",
+    "create": "Create: {form}",
+    "keptOnAccount": "Your words are sent to an AI when you create. Your works are kept in your account until you delete them. Nothing is posted anywhere.",
+    "keptHere": "No account needed. Your words are sent to an AI when you create. Your works stay on this device until you delete them.",
+    "listen": "Hear an example",
+    "sketch": {
+      "style": "Soft, spare, bittersweet",
+      "title": "The road before the bell",
+      "text": "A hesitant melody over warm minor chords. Space between the notes leaves the feeling unresolved; the last phrase almost returns home."
+    },
+    "yourWork": "Your work",
+    "signIn": "Sign in",
+    "working": "Working on it. This takes up to half a minute.",
+    "emptyTitle": "One moment. Many possible works.",
+    "emptyBody": "Begin with a sketch, a poem or an opening scene. Then try the same feeling in another form, or say what to change. Every version is kept.",
+    "limits": "Music is a short synthesized instrumental, without voices. Film gives you a treatment, not a video.",
+    "version": "version {version}",
+    "revision": "revision",
+    "source": {
+      "ai": "written with AI",
+      "sketch": "composed example, no AI"
+    },
+    "image": {
+      "prompt": "Describe the picture",
+      "make": "Make the picture",
+      "note": "Uses your own OpenAI, xAI or OpenRouter key from <account>your account</account>. The picture is stored at a public address."
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download",
+    "article": "Write an article",
+    "share": "Post it",
+    "keep": "Save on OrangeCat",
+    "keepNote": "In My things on OrangeCat, seen by you alone until you share it.",
+    "publish": "Publish or sell on OrangeCat",
+    "change": "What would you change?",
+    "changePlaceholder": "Less polished. More like a memory. Leave the ending open.",
+    "revise": "Change it",
+    "reviseNote": "This makes a new version. The one you see stays in your works.",
+    "tryAs": "The same feeling as",
+    "works": "Your works",
+    "delete": "Delete {title}",
+    "deleteEverywhere": "Delete “{title}”? It is removed from your account on every device.",
+    "deleteHere": "Delete “{title}”? It is only on this device.",
+    "music": {
+      "note": "Instrumental sketch, {bpm} beats per minute, made on this device",
+      "label": "{title}, instrumental sketch",
+      "download": "Download the sound (WAV)"
+    }
+  },
+  "Privacy": {
+    "title": "Privacy",
+    "lede": "What the Studio knows about you, who sees it, and how to take it back.",
+    "visit": {
+      "title": "Without an account",
+      "body": "You can make works, chat and sit down at a friend’s table without an account. There is no advertising, no tracking and no analytics. Your works and your chats are stored on your device, not here. To stop abuse we count requests by internet address for up to a day, in memory only."
+    },
+    "account": {
+      "title": "With an account",
+      "body": "We keep your email address, how you sign in and your works, so they follow you to every device. You can choose any name. If you save a key for a model of your own, it is stored encrypted and never shown again. A picture you make is stored at a public address: whoever has the address can open it. One cookie keeps you signed in."
+    },
+    "tables": {
+      "title": "At a table",
+      "body": "We keep the name you chose there, your recording, what was heard in it and the finished piece, until somebody deletes them. The others at the table never get your recording or your full answer. They get the piece, with the parts of you that are in it. Whoever has the link sees the question and how many are sitting there. A cookie remembers your chair. You can leave at any time and take your voice with you."
+    },
+    "ai": {
+      "title": "What goes to an AI",
+      "body": "What you write for a work or in the chat, what you say into a microphone, and the answers at a table go to an AI service that works on them. They are sent without your account name or email address, and we do not log them. If you connected a model of your own, your words go to that one."
+    },
+    "others": {
+      "title": "Other services",
+      "body": "Emails are delivered by a mail service. Buttons that lead to OrangeCat carry your work there in the link when you press them. The feedback button on these pages comes from Loki, our own tool; what you write there is read by the people who build the Studio."
+    },
+    "yours": {
+      "title": "It stays yours",
+      "body": "Delete single works in the list of your works, and a table on its own page. Delete your account on the account page, and your works, your pictures and the tables you opened are deleted with it."
+    },
+    "accountLink": "Go to my account"
   }
 }

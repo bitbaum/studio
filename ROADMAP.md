@@ -1,18 +1,41 @@
 # Roadmap
 
-## Now (v0.1)
+Where the Studio is going, in the order it is going there. Nothing below is
+dated on purpose, and nothing is described as built unless it is.
 
-- Standalone creative studio on the Bitbaum fleet starter (`@bitbaum/design-tokens`, `@bitbaum/sitekit`, `@bitbaum/accountkit`, Drizzle + Postgres, EN/DE/FR, Loki feedback widget).
-- Six creative forms: music (with live client-side RIFF WAV synthesis), poem, lyrics, story, artwork prompt, film treatment.
-- Local draft library with revision lineage, Markdown export, and one-click share/publish handoff to OrangeCat.
-- Tables: friends answer one question aloud, each alone, and their voices are cut into one piece of nothing but their own words.
+## Now
 
-## Next (v0.2)
+### Your voices, one piece {#tables}
 
-- Tables with strangers: whoever is there, or somebody whose answer pulls against yours. Needs reporting, and people who read the reports, first.
-- A table's piece as a short film: the voices, the moving words, abstract pictures.
+Friends answer one question aloud, each alone. Their voices are cut into one
+piece made only of words they said.
 
-- Server-persisted creative works & version trees backed by Postgres (`drizzle/`).
-- User BYOK model routing via `@bitbaum/ai-kit` (`OwnModelSettings`).
-- Multi-track stem synthesis, MIDI export, and visual storyboard canvas.
-- Direct signed OrangeCat publishing webhook (publish finished works as OrangeCat products, articles, or projects).
+- [x] A table for two to five friends, joined by a link {#tables-friends}
+- [x] Your own question first, with ideas for whoever wants one {#own-question}
+- [ ] A finished piece as a short film: the voices, the moving words, abstract pictures {#piece-film}
+
+### A studio that talks {#talk}
+
+- [x] A chat to talk an idea through, and one tap from there to a work {#chat}
+- [x] A microphone on every text field {#microphone}
+- [x] The whole Studio in English, German and French {#three-languages}
+
+## Next
+
+### Tables with people you do not know {#strangers}
+
+- [ ] Reporting, and people who read the reports. This comes first {#reporting}
+- [ ] A chair next to somebody whose answer pulls against yours {#matching}
+
+### Music you can take further {#music}
+
+- [ ] Several instruments, each on its own track
+- [ ] Export as MIDI
+
+## Shipped
+
+### Six forms for one feeling {#forms}
+
+- [x] Music, lyrics, poems, fiction, artwork prompts and film treatments {#six-forms}
+- [x] Every version kept, on your device or in your account {#versions}
+- [x] Your own AI model, with your own key {#own-model}

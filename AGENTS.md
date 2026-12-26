@@ -91,9 +91,11 @@ role:grant` changes it. People may be pseudonymous: never require a real name.
   destructive ones.
 - The model call is `@bitbaum/ai-kit` `complete()` (`lib/ai.ts`). No vendor
   SDK, no hand-rolled fetch to a model, no pinned model id.
-- `ROADMAP.md` and `CHANGELOG.md` are the public record; Loki's fleet map
-  ingests them and `/roadmap` and `/changelog` render the map. A user-facing
+- `ROADMAP.md` and `CHANGELOG.md` are the public record; they ship with the
+  build and `/roadmap` and `/changelog` render them. A user-facing
   change adds a changelog line in the same pull request.
+- Installed is not used: `lib/wired.test.ts` fails when a component is on no
+  page, and `/api/health` lists under `off` what is built but not switched on.
 - Every secret the app reads is named in `.env.example`.
 
 For shared authentication behavior, fix the source in `@bitbaum/accountkit`,

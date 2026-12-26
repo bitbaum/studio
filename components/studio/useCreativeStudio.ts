@@ -1,6 +1,9 @@
 "use client";
-import { useState, useSyncExternalStore } from "react";
+import { useTranslations } from "next-intl";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { call, problemOf, Refused, type Problem } from "@/lib/call";
 import { creativeDraftSchema, type CreativeForm } from "@/lib/creative/brief";
+import { takeHandover } from "@/lib/creative/handover";
 import { newStudioWork, type StudioWork } from "@/lib/creative/works";
 import { morningSketchWork } from "./morningSketch";
 import { useStudioWorks } from "./useStudioWorks";
@@ -14,14 +17,8 @@ interface Brief {
   style: string;
 }
 
-/** The error text an API answer carries, in either of the shapes the routes use. */
-function messageOf(result: unknown, fallback: string): string {
-  const r = result as { error?: unknown } | null;
-  if (typeof r?.error === "string" && r.error && !/^[a-z_]+$/.test(r.error)) return r.error;
-  if (r?.error === "rate_limited")
-    return "That is a lot of works in an hour. Try again a little later.";
-  return fallback;
-}
+/** What an account, or a key of one's own in it, would solve. */
+const ACCOUNT_HELPS: readonly Problem[] = ["not_configured", "no_image_key", "sign_in_required"];
 
 export function useCreativeStudio() {
   // False while the server renders, true once the page runs in the browser.
@@ -30,6 +27,7 @@ export function useCreativeStudio() {
     () => true,
     () => false,
   );
+  const t = useTranslations("Studio");
   const { works, signedIn, add, update, remove } = useStudioWorks();
   const [feeling, setFeeling] = useState("");
   const [form, setForm] = useState<CreativeForm>("music");
@@ -37,9 +35,16 @@ export function useCreativeStudio() {
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [revision, setRevision] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [needsLogin, setNeedsLogin] = useState(false);
+  const [error, setError] = useState<Problem | null>(null);
+  const needsLogin = error !== null && ACCOUNT_HELPS.includes(error);
   const [promptEdit, setPromptEdit] = useState<{ id: string; text: string } | null>(null);
+
+  // Words brought from the chat. The browser's storage exists only after the
+  // page has rendered.
+  useEffect(() => {
+    const words = takeHandover();
+    if (words) queueMicrotask(() => setFeeling(words));
+  }, []);
 
   // Explicitly opened, else the newest: a reload lands on the last work.
   const current = works.find((w) => w.id === currentId) ?? works[0] ?? null;
@@ -54,29 +59,29 @@ export function useCreativeStudio() {
         : "";
   const setImagePrompt = (text: string) => current && setPromptEdit({ id: current.id, text });
 
-  async function request(brief: Brief, parent?: StudioWork, note = "") {
+  /** One thing asked of the server at a time; the brief is still there if it fails. */
+  async function run(work: () => Promise<void>) {
     if (busy) return;
     setBusy(true);
-    setError("");
-    setNeedsLogin(false);
+    setError(null);
     try {
-      const response = await fetch("/api/creative", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...brief,
-          revision: note,
-          previous: parent ? parent.draft.text : "",
-          previousScore: parent?.form === "music" ? parent.draft.score : undefined,
-        }),
+      await work();
+    } catch (reason) {
+      setError(problemOf(reason));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const request = (brief: Brief, parent?: StudioWork, note = "") =>
+    run(async () => {
+      const response = await call("/api/creative", "POST", {
+        ...brief,
+        revision: note,
+        previous: parent ? parent.draft.text : "",
+        previousScore: parent?.form === "music" ? parent.draft.score : undefined,
       });
-      const result: unknown = await response.json().catch(() => null);
-      const data = (result as { data?: unknown } | null)?.data;
-      if (!response.ok || !data) {
-        // No free model configured, or the person must use their own key.
-        setNeedsLogin(response.status === 401 || response.status === 503);
-        throw new Error(messageOf(result, "Could not create this work. Try again."));
-      }
+      const { data } = (await response.json()) as { data: unknown };
       const work = newStudioWork({
         ...brief,
         draft: creativeDraftSchema.parse(data),
@@ -86,14 +91,7 @@ export function useCreativeStudio() {
       add(work);
       setCurrentId(work.id);
       setRevision("");
-    } catch (e) {
-      setError(
-        e instanceof Error ? e.message : "Could not create a draft. Your brief is still here.",
-      );
-    } finally {
-      setBusy(false);
-    }
-  }
+    });
 
   /** A new work from the brief on the left. */
   const create = () => request({ feeling, form, style });
@@ -125,44 +123,30 @@ export function useCreativeStudio() {
     setForm(work.form);
     setStyle(work.style);
     setRevision("");
-    setError("");
+    setError(null);
   }
 
   async function generateImage() {
-    if (!current || busy) return;
-    setBusy(true);
-    setError("");
-    setNeedsLogin(false);
-    try {
-      const response = await fetch("/api/images", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: imagePrompt }),
-      });
-      const result: unknown = await response.json().catch(() => null);
-      const url = (result as { url?: unknown } | null)?.url;
-      if (!response.ok || typeof url !== "string") {
-        setNeedsLogin(response.status === 401);
-        throw new Error(
-          response.status === 401
-            ? "Sign in to generate images with your own key."
-            : messageOf(result, "Could not generate the image."),
-        );
-      }
-      update(current.id, { image: url });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not generate an image.");
-    } finally {
-      setBusy(false);
-    }
+    if (!current) return;
+    const { id } = current;
+    await run(async () => {
+      if (!signedIn) throw new Refused("sign_in_required");
+      const response = await call("/api/images", "POST", { prompt: imagePrompt });
+      update(id, { image: ((await response.json()) as { url: string }).url });
+    });
   }
 
   function audition() {
-    const sketch = morningSketchWork();
+    const sketch = morningSketchWork({
+      feeling: t("example"),
+      style: t("sketch.style"),
+      title: t("sketch.title"),
+      text: t("sketch.text"),
+    });
     setFeeling(sketch.feeling);
     setForm(sketch.form);
     setStyle(sketch.style);
-    setError("");
+    setError(null);
     add(sketch);
     setCurrentId(sketch.id);
   }

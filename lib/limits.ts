@@ -2,6 +2,8 @@ import { slidingWindow, toHeaders, type LimitResult } from "limitkit";
 /** App-only budgets; account limits and proxy/recipient keys belong to accountkit. */
 export const limits = {
   ai: slidingWindow({ limit: 20, windowMs: 60 * 60_000 }),
+  /** Turns in the chat: many short ones, unlike a whole work. */
+  chat: slidingWindow({ limit: 40, windowMs: 60 * 60_000 }),
   modelProbe: slidingWindow({ limit: 20, windowMs: 10 * 60_000 }),
   /** Saving works: every create, revision and image is one save. */
   works: slidingWindow({ limit: 300, windowMs: 60 * 60_000 }),

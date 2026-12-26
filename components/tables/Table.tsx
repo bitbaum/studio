@@ -18,6 +18,7 @@ import { useTask } from "./useTask";
 /** One table, from the invitation to the piece. The server says which moment it is. */
 export function Table({ first, myName }: { first: TableView; myName: string }) {
   const t = useTranslations("Tables");
+  const problem = useTranslations("Problems");
   const { table, gone, refresh } = useTable(first);
   const [again, setAgain] = useState(false);
   const question = table.question ?? t(`questions.${table.questionKey!}`);
@@ -25,7 +26,7 @@ export function Table({ first, myName }: { first: TableView; myName: string }) {
   if (gone) {
     return (
       <div className="grid justify-items-start gap-4">
-        <p className="text-xl">{t("problems.gone")}</p>
+        <p className="text-xl">{problem("gone")}</p>
         <Link href={ROUTES.tables} className={button}>
           {t("another")}
         </Link>
@@ -72,6 +73,7 @@ function SitDown({
   refresh: () => Promise<void>;
 }) {
   const t = useTranslations("Tables");
+  const problem = useTranslations("Problems");
   const [name, setName] = useState(myName);
   const [adult, setAdult] = useState(false);
   const { busy, failed, run } = useTask();
@@ -79,7 +81,7 @@ function SitDown({
   if (table.status !== "open" || table.people.length >= table.seats) {
     return (
       <div className="grid justify-items-start gap-4">
-        <p>{t(table.status === "open" ? "problems.full" : "problems.started")}</p>
+        <p>{problem(table.status === "open" ? "full" : "started")}</p>
         <Link href={ROUTES.tables} className={button}>
           {t("another")}
         </Link>
@@ -105,7 +107,7 @@ function SitDown({
         {raw && <Adult checked={adult} onChange={setAdult} />}
         {failed && (
           <p role="alert" className={errorText}>
-            {t(`problems.${failed}`)}
+            {problem(failed)}
           </p>
         )}
         <button className={button} disabled={busy || !name.trim() || (raw && !adult)}>
@@ -126,6 +128,7 @@ function Waiting({
   speakAgain: () => void;
 }) {
   const t = useTranslations("Tables");
+  const problem = useTranslations("Problems");
   const { busy, failed, run } = useTask();
   const spoke = table.people.filter((person) => person.spoke).length;
   const everybody = spoke === table.seats;
@@ -159,7 +162,7 @@ function Waiting({
         {!cutting && empty > 0 && <Invite />}
         {failed && (
           <p role="alert" className={errorText}>
-            {t(`problems.${failed}`)}
+            {problem(failed)}
           </p>
         )}
         {!cutting && !table.spent && everybody && (
@@ -239,6 +242,7 @@ function Help() {
 /** Take one's voice back, or for the host, clear the table. Said first, done second. */
 function Goodbye({ table, refresh }: { table: TableView; refresh: () => Promise<void> }) {
   const t = useTranslations("Tables");
+  const problem = useTranslations("Problems");
   const router = useRouter();
   const [asked, setAsked] = useState(false);
   const { busy, failed, run } = useTask();
@@ -255,7 +259,7 @@ function Goodbye({ table, refresh }: { table: TableView; refresh: () => Promise<
       <p className="mb-0">{t(`${kind}.what`)}</p>
       {failed && (
         <p role="alert" className={errorText}>
-          {t(`problems.${failed}`)}
+          {problem(failed)}
         </p>
       )}
       <div className="flex flex-wrap gap-3">

@@ -7,13 +7,14 @@ import { button, buttonQuiet, errorText, link } from "@/components/ui";
 import { call } from "@/lib/call";
 import { TAKE_MAX_CHARS, TAKE_MAX_MS } from "@/lib/tables/rules";
 import type { TableView } from "@/lib/tables/store";
-import { Dictate } from "./Dictate";
+import { Dictate } from "@/components/Dictate";
 import { toWav } from "./toWav";
 import { useTask } from "./useTask";
 
 /** Say it, read what was heard, say yes. Or write it, for whoever cannot talk right now. */
 export function Speak({ table, done }: { table: TableView; done: () => Promise<void> }) {
   const t = useTranslations("Tables");
+  const problem = useTranslations("Problems");
   // A reload between speaking and saying yes comes back to the words.
   const [text, setText] = useState(table.you?.said ?? table.you?.heard ?? null);
   const [typed, setTyped] = useState(false);
@@ -43,7 +44,7 @@ export function Speak({ table, done }: { table: TableView; done: () => Promise<v
         <Microphone busy={busy} onTake={take} />
         {failed && (
           <p role="alert" className={errorText}>
-            {t(`problems.${failed}`)}
+            {problem(failed)}
           </p>
         )}
         <p className="max-w-md text-fg-secondary">{t("speak.rule")}</p>
@@ -83,7 +84,7 @@ export function Speak({ table, done }: { table: TableView; done: () => Promise<v
       />
       {failed && (
         <p role="alert" className={errorText}>
-          {t(`problems.${failed}`)}
+          {problem(failed)}
         </p>
       )}
       <div className="flex flex-wrap gap-3">

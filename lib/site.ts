@@ -4,9 +4,8 @@ import { defineBrand } from "@bitbaum/design-tokens/brand";
  * What this product is called and where it lives — written once, when the
  * product was created from bitbaum/fleet templates/app, and nowhere else.
  *
- * Problem, solution, mission, vision, roadmap and changelog are NOT here: they
- * have one producer, the Loki project profile (fleet AGENTS.md, "The identity
- * contract"), and the roadmap and changelog pages render it.
+ * Roadmap and changelog are not here: ROADMAP.md and CHANGELOG.md are their one
+ * source, and /roadmap and /changelog render them (lib/content.ts).
  *
  * The brand contract (@bitbaum/design-tokens/brand): renaming the product is
  * an edit to this object. `design-tokens-brand-check` in `verify` fails if the
@@ -31,7 +30,3 @@ export const SITE = {
   url: brand.url,
   repo: brand.sourceUrl ?? "",
 } as const;
-
-/** The fleet map: Loki's published profile of every product, roadmap included. */
-export const FLEET_MAP_URL = "https://loki.orangecat.ch/api/fleet/map";
-export const FLEET_PROFILE_URL = `https://loki.orangecat.ch/fleet/${SITE.slug}`;

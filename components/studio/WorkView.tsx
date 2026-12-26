@@ -1,7 +1,9 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Markdown } from "@bitbaum/chatkit/react";
-import { button, buttonQuiet, input, label } from "@/components/ui";
+import { Dictate } from "@/components/Dictate";
+import { button, buttonQuiet } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { CREATIVE_FORMS, type CreativeForm } from "@/lib/creative/brief";
 import {
@@ -17,6 +19,7 @@ import {
   shareToOrangeCatUrl,
 } from "@/lib/orangecat";
 import { ROUTES } from "@/lib/routes";
+import { SKETCH_ID } from "./morningSketch";
 import { MusicPlayer } from "./MusicPlayer";
 import { IMAGE_PROMPT, type CreativeStudioState } from "./useCreativeStudio";
 
@@ -31,6 +34,7 @@ function downloadText(name: string, text: string) {
 
 /** One work: read it, hear it, take it with you, change it, or try another form. */
 export function WorkView({ studio, work }: { studio: CreativeStudioState; work: StudioWork }) {
+  const t = useTranslations("Studio");
   const { busy, revision, setRevision, imagePrompt, setImagePrompt } = studio;
   const [copied, setCopied] = useState(false);
   const version = studioWorkVersion(studio.works, work);
@@ -49,8 +53,13 @@ export function WorkView({ studio, work }: { studio: CreativeStudioState; work: 
   return (
     <article className="rounded-xl border border-subtle bg-surface-raised p-5 sm:p-6">
       <p className="mb-0 text-xs text-fg-tertiary">
-        {CREATIVE_FORMS[work.form].label}
-        {version > 1 ? ` · version ${version}` : ""} · {work.source}
+        {[
+          t(`forms.${work.form}.name`),
+          version > 1 && t("version", { version }),
+          t(work.id === SKETCH_ID ? "source.sketch" : "source.ai"),
+        ]
+          .filter(Boolean)
+          .join(" · ")}
       </p>
       <h2 className="mt-3 font-display text-2xl font-semibold text-fg-primary">
         {work.draft.title}
@@ -63,17 +72,13 @@ export function WorkView({ studio, work }: { studio: CreativeStudioState; work: 
       {work.draft.score && <MusicPlayer draft={work.draft} />}
       {work.form === "image" && (
         <div className="mt-5 space-y-3">
-          <label htmlFor="studio-image-prompt" className={label}>
-            Image prompt
-          </label>
-          <textarea
-            id="studio-image-prompt"
+          <Dictate
+            label={t("image.prompt")}
             rows={4}
             maxLength={IMAGE_PROMPT.max}
             value={imagePrompt}
-            onChange={(e) => setImagePrompt(e.target.value)}
+            onValueChange={setImagePrompt}
             disabled={busy}
-            className={`${input} py-3`}
           />
           <button
             type="button"
@@ -81,14 +86,16 @@ export function WorkView({ studio, work }: { studio: CreativeStudioState; work: 
             disabled={busy || imagePrompt.trim().length < IMAGE_PROMPT.min}
             onClick={() => void studio.generateImage()}
           >
-            Generate the image
+            {t("image.make")}
           </button>
           <p className="mb-0 text-sm text-fg-secondary">
-            Uses your own OpenAI, xAI or OpenRouter key from{" "}
-            <Link href={ROUTES.account} className="underline">
-              Account
-            </Link>
-            . The image is stored at a public address.
+            {t.rich("image.note", {
+              account: (words) => (
+                <Link href={ROUTES.account} className="underline">
+                  {words}
+                </Link>
+              ),
+            })}
           </p>
           {work.image && (
             <Markdown
@@ -107,7 +114,7 @@ export function WorkView({ studio, work }: { studio: CreativeStudioState; work: 
       )}
       <div className="mt-5 grid grid-cols-2 gap-2">
         <button type="button" className={buttonQuiet} onClick={() => void copy()}>
-          {copied ? "Copied" : "Copy"}
+          {t(copied ? "copied" : "copy")}
         </button>
         <button
           type="button"
@@ -116,46 +123,35 @@ export function WorkView({ studio, work }: { studio: CreativeStudioState; work: 
             downloadText(`${studioFileName(work.draft.title)}.md`, studioWorkToMarkdown(work))
           }
         >
-          Download
+          {t("download")}
         </button>
       </div>
       <div className="mt-2 grid grid-cols-2 gap-2">
         <a href={articleUrl(work)} className={buttonQuiet}>
-          As article
+          {t("article")}
         </a>
         <a href={shareToOrangeCatUrl(work)} className={buttonQuiet}>
-          Post to wall
+          {t("share")}
         </a>
       </div>
       <div className="mt-3">
         <a href={saveToThingsUrl(work)} className={`${button} w-full`}>
-          Save to My things
+          {t("keep")}
         </a>
-        <p className="mt-2 mb-0 text-sm text-fg-tertiary">
-          On OrangeCat, where your Cat can read it. Only you see it until you share or publish.
-        </p>
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <a href={shareToOrangeCatUrl(work)} className={`${buttonQuiet} w-full`}>
-            Share to feed
-          </a>
-          <a href={publishWithCatUrl(work)} className={`${buttonQuiet} w-full`}>
-            Publish or sell with Cat
-          </a>
-        </div>
+        <p className="mt-2 mb-0 text-sm text-fg-tertiary">{t("keepNote")}</p>
+        <a href={publishWithCatUrl(work)} className={`${buttonQuiet} mt-3 w-full`}>
+          {t("publish")}
+        </a>
       </div>
       <div className="mt-6 border-t border-subtle pt-5">
-        <label htmlFor="studio-revision" className={label}>
-          What would you change?
-        </label>
-        <textarea
-          id="studio-revision"
+        <Dictate
+          label={t("change")}
           rows={2}
           maxLength={1000}
           value={revision}
-          onChange={(e) => setRevision(e.target.value)}
-          placeholder="Less polished. More like a memory. Leave the ending open."
+          onValueChange={setRevision}
+          placeholder={t("changePlaceholder")}
           disabled={busy}
-          className={`${input} mt-2 py-3`}
         />
         <button
           type="button"
@@ -163,14 +159,12 @@ export function WorkView({ studio, work }: { studio: CreativeStudioState; work: 
           disabled={busy || !revision.trim()}
           onClick={studio.revise}
         >
-          Revise
+          {t("revise")}
         </button>
-        <p className="mt-2 mb-0 text-sm text-fg-tertiary">
-          The revision is a new version. This one stays in your works.
-        </p>
+        <p className="mt-2 mb-0 text-sm text-fg-tertiary">{t("reviseNote")}</p>
       </div>
       <div className="mt-6 border-t border-subtle pt-5">
-        <p className="mb-0 font-medium text-fg-primary">Try the same feeling as</p>
+        <p className="mb-0 font-medium text-fg-primary">{t("tryAs")}</p>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {otherForms.map((f) => (
             <button
@@ -180,7 +174,7 @@ export function WorkView({ studio, work }: { studio: CreativeStudioState; work: 
               disabled={busy}
               onClick={() => studio.reinterpret(f)}
             >
-              {CREATIVE_FORMS[f].label}
+              {t(`forms.${f}.name`)}
             </button>
           ))}
         </div>
