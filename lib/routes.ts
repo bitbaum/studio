@@ -5,10 +5,16 @@ export const ROUTES = {
   signUp: "/sign-up",
   account: "/account",
   tables: "/tables",
+  chat: "/chat",
+  privacy: "/privacy",
   blog: "/blog",
   roadmap: "/roadmap",
   changelog: "/changelog",
 } as const;
+
+/** A page's address in a language, for what takes a plain href. */
+export const localPath = (path: string, locale: string): string =>
+  `/${locale}${path === ROUTES.home ? "" : path}`;
 
 export const tablePath = (id: string): string => `${ROUTES.tables}/${id}`;
 

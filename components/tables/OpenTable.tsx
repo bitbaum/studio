@@ -16,7 +16,7 @@ import {
   type QuestionKey,
   type Tone,
 } from "@/lib/tables/rules";
-import { Dictate } from "./Dictate";
+import { Dictate } from "@/components/Dictate";
 import { useTask } from "./useTask";
 
 const chip = (active: boolean) =>
@@ -29,6 +29,7 @@ const chip = (active: boolean) =>
 /** `ideas`: the questions on offer, shuffled by the server for this visit. */
 export function OpenTable({ myName, ideas }: { myName: string; ideas: QuestionKey[] }) {
   const t = useTranslations("Tables");
+  const problem = useTranslations("Problems");
   const locale = useLocale();
   const router = useRouter();
   const [asked, setAsked] = useState<QuestionKey | null>(null);
@@ -148,7 +149,7 @@ export function OpenTable({ myName, ideas }: { myName: string; ideas: QuestionKe
       <Name value={name} onChange={setName} />
       {failed && (
         <p role="alert" className={errorText}>
-          {t(`problems.${failed}`)}
+          {problem(failed)}
         </p>
       )}
       <button type="submit" className={`${button} w-full`} disabled={busy || !ready}>

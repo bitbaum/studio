@@ -5,11 +5,24 @@
   "Nav": {
     "skip": "Aller au contenu",
     "beta": "Bêta",
-    "label": "Navigation principale",
-    "account": "Votre compte",
+    "label": "Menu principal",
+    "account": "Ton compte",
     "signIn": "Se connecter",
     "language": "Langue",
-    "tables": "Tables"
+    "create": "Créer",
+    "tables": "Tables",
+    "chat": "Chat",
+    "about": "À propos",
+    "open": "Menu",
+    "close": "Fermer",
+    "settings": "Réglages",
+    "signingOut": "Déconnexion…",
+    "signOutFailed": "Cela n’a pas marché. Tu es toujours connecté·e.",
+    "page": {
+      "roadmap": "Ce qui vient ensuite",
+      "changelog": "Ce qui est nouveau",
+      "privacy": "Ce que nous gardons, et ce que nous ne gardons pas"
+    }
   },
   "Footer": {
     "label": "À propos de ce site",
@@ -17,45 +30,30 @@
     "changelog": "Nouveautés",
     "source": "Code source",
     "note": "Développé en public. Consultez le travail et suivez son avancement.",
-    "journal": "Journal"
-  },
-  "Home": {
-    "waiting": "attend sa première page.",
-    "lede": "Tout ce qu’il y a dessous fonctionne déjà : comptes, langues, sécurité et la chaîne qui livre chaque modification. Ce qui manque, seul·e son ou sa propriétaire peut le décider — ce que ce site doit dire, et à qui.",
-    "build": "Le construire avec Loki",
-    "createAccount": "Créer un compte",
-    "yourAccount": "Votre compte",
-    "followOnOrangecat": "Le suivre sur OrangeCat",
-    "points": {
-      "private": {
-        "title": "Privé par défaut",
-        "body": "Pas besoin de votre vrai nom, aucun traceur, et rien de ce que vous écrivez ne quitte ce site sans que vous l’envoyiez."
-      },
-      "accounts": {
-        "title": "Votre façon d’entrer",
-        "body": "Un mot de passe, une clé d’accès, un lien par e-mail — ou un clic avec un compte que vous avez déjà."
-      },
-      "languages": {
-        "title": "Trois langues",
-        "body": "Français, allemand et anglais, choisis d’après votre navigateur et modifiables sur chaque page."
-      }
-    },
-    "widget": "Vous pouvez aussi le modifier d’ici. Montrez un élément de cette page, dites ce qui ne va pas, et cela devient une pull request — la même qu’ouvrirait un agent."
+    "journal": "Journal",
+    "privacy": "Vie privée"
   },
   "Records": {
     "roadmap": "Feuille de route",
     "changelog": "Nouveautés",
-    "home": "Accueil",
-    "profile": "Profil sur Loki",
-    "beta": "Bêta",
-    "source": "Source",
-    "unavailable": "Les entrées n’ont pas pu être chargées pour l’instant.",
-    "emptyRoadmap": "Rien n’est encore prévu.",
-    "emptyChangelog": "Rien n’a encore changé.",
-    "progress": "Avancement",
-    "target": "Objectif",
+    "source": "Ce qui est prévu est une direction, pas une promesse.",
     "englishOnly": "Les entrées sont tenues en anglais, dans les mots où elles ont été écrites.",
-    "readFile": "À lire directement dans le dépôt :"
+    "label": "Projets et changements",
+    "roadmapLede": "Ce que nous construisons, dans l’ordre où nous le construisons.",
+    "changelogLede": "Ce qui a changé pour toi, le plus récent d’abord.",
+    "steps": "{done} sur {all} terminés",
+    "phase": {
+      "now": "En cours",
+      "next": "Ensuite",
+      "later": "Plus tard",
+      "shipped": "Terminé"
+    },
+    "deliveredIn": "Livré le",
+    "advances": "Dans la feuille de route",
+    "trail": "Étapes",
+    "noRecord": "Aucun changement noté",
+    "stepDone": "terminé",
+    "stepOpen": "ouvert"
   },
   "Auth": {
     "signIn": "Se connecter",
@@ -204,7 +202,8 @@
       "mic": "Le micro est bloqué. Autorise-le pour ce site dans ton navigateur.",
       "silence": "On n’a rien entendu. Réessaie, un peu plus près.",
       "unavailable": "La voix ne marche pas ici pour le moment. Tu peux écrire.",
-      "busy": "Trop de demandes à la fois. Réessaie dans un instant."
+      "busy": "Trop de demandes à la fois. Réessaie dans un instant.",
+      "fileTooLarge": "C’était trop long. Dis-le en deux parties."
     }
   },
   "Tables": {
@@ -281,7 +280,7 @@
     "waiting": "{spoke} sur {seats} ont parlé.",
     "invite": "Envoyer le lien",
     "copied": "Lien copié",
-    "startNow": "{count, plural, other {Commencer avec les # qui ont parlé}}",
+    "startNow": "{count, plural, one {Commencer avec la seule voix} other {Commencer avec les # qui ont parlé}}",
     "speakAgain": "Changer ma réponse",
     "cutting": "Tout le monde a parlé. Vos mots sont en cours de montage, cela prend environ une minute.",
     "failed": "Le montage n’a pas marché cette fois. Tout ce que vous avez dit est encore là.",
@@ -329,22 +328,202 @@
       "best": "C’est celle-ci",
       "chosenBy": "Choisie par {names}",
       "private": "Seules les personnes à cette table peuvent l’entendre."
+    }
+  },
+  "Chat": {
+    "title": "Chat",
+    "lede": "Discute d’une idée avec une IA qui écrit avec toi, puis fais une œuvre de ce que tu as dit.",
+    "empty": "Qu’est-ce que tu cherches à dire ?",
+    "placeholder": "Ça commence par…",
+    "footnote": "Une IA répond. Les chats restent sur cet appareil.",
+    "make": "Faire une œuvre de ce que j’ai dit",
+    "starter": {
+      "feeling": "J’ai un sentiment et pas encore de mots",
+      "stuck": "Je suis bloqué·e au milieu d’un texte",
+      "lines": "Donne-moi trois premiers vers pour une chanson sur le départ",
+      "question": "Pose-moi des questions jusqu’à ce qu’on trouve l’histoire"
     },
-    "problems": {
-      "rate_limited": "C’était beaucoup en peu de temps. Réessaie plus tard.",
-      "too_many_tables": "Tu as 50 tables. Supprimes-en une pour en ouvrir une autre.",
-      "adults_only": "Cette table est réservée aux 18 ans et plus.",
-      "gone": "Cette table n’existe plus.",
-      "full": "Toutes les chaises de cette table sont prises.",
-      "started": "À cette table, c’est déjà commencé.",
-      "silence": "On n’a rien entendu. Réessaie, un peu plus près.",
-      "too_short": "Dis au moins trois mots.",
-      "too_long": "C’est plus long qu’une minute.",
-      "busy": "Il y a trop de monde en ce moment. Réessaie dans un instant.",
-      "not_ready": "Il faut d’abord que deux personnes aient parlé.",
-      "offline": "Pas de connexion. Réessaie.",
-      "unknown": "Ça n’a pas marché. Réessaie."
+    "chats": "Chats",
+    "openChats": "Ouvrir tes chats",
+    "closeChats": "Fermer les chats",
+    "newChat": "Nouveau chat",
+    "more": "Plus pour ce chat",
+    "temporary": "Chat temporaire",
+    "temporaryNote": "Non enregistré. Il disparaît quand tu le quittes.",
+    "rename": "Renommer",
+    "renameField": "Nom de ce chat",
+    "delete": "Supprimer",
+    "deleteAsk": "Supprimer « {title} » ?",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "search": "Chercher dans les chats",
+    "today": "Aujourd’hui",
+    "yesterday": "Hier",
+    "earlier": "Plus tôt",
+    "noChats": "Pas encore de chat. Ce que tu demandes est gardé ici, sur cet appareil.",
+    "noMatch": "Aucun chat ne s’appelle « {query} ».",
+    "loading": "Chargement…",
+    "notOpened": "Tes chats ne se sont pas ouverts. Réessaie.",
+    "notSaved": "Cela n’a pas été enregistré sur cet appareil.",
+    "retry": "Réessayer",
+    "answering": "Réflexion…",
+    "chatActions": "Renommer ou supprimer « {title} »",
+    "queued": "Sera envoyé quand la réponse sera terminée",
+    "unqueue": "Ne pas envoyer « {text} »",
+    "dismiss": "Fermer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "listen": "Écouter",
+    "stop": "Arrêter",
+    "share": "Partager",
+    "stopped": "Pas de réponse. Réessaie.",
+    "jump": "Aller au dernier message",
+    "failed": "Cela n’a pas marché.",
+    "send": "Envoyer",
+    "queue": "Ta prochaine question…",
+    "voice": "Parler au lieu d’écrire",
+    "voiceStop": "Terminé",
+    "listening": "J’écoute…",
+    "transcribing": "Mise par écrit…"
+  },
+  "Problems": {
+    "rate_limited": "C’était beaucoup en peu de temps. Réessaie plus tard.",
+    "too_many_tables": "Tu as 50 tables. Supprimes-en une pour en ouvrir une autre.",
+    "adults_only": "Cette table est réservée aux 18 ans et plus.",
+    "gone": "Cette table n’existe plus.",
+    "full": "Toutes les chaises de cette table sont prises.",
+    "started": "À cette table, c’est déjà commencé.",
+    "silence": "On n’a rien entendu. Réessaie, un peu plus près.",
+    "too_short": "Dis au moins trois mots.",
+    "too_long": "C’est plus long qu’une minute.",
+    "busy": "Il y a trop de monde en ce moment. Réessaie dans un instant.",
+    "not_ready": "Il faut d’abord que deux personnes aient parlé.",
+    "offline": "Pas de connexion. Réessaie.",
+    "unknown": "Ça n’a pas marché. Réessaie.",
+    "not_configured": "Aucune IA n’est connectée ici pour le moment. Avec ta propre clé dans ton compte, ça marche.",
+    "bad_request": "Il manque quelque chose. Décris le sentiment en quelques mots et réessaie.",
+    "unreadable": "Le texte est revenu illisible. Réessaie.",
+    "no_image_key": "Pour les images, il te faut ta propre clé OpenAI, xAI ou OpenRouter. Ajoute-la dans ton compte.",
+    "image_failed": "L’image n’a pas pu être faite. Réessaie, ou change la description.",
+    "sign_in_required": "Connecte-toi d’abord."
+  },
+  "Studio": {
+    "title": "Pars d’un sentiment. Trouve sa forme.",
+    "lede": "Un souvenir, un lieu, un moment que tu n’arrives pas à expliquer. Fais-en quelque chose à écouter ou à lire, puis change-le autant que tu veux.",
+    "toChat": "En parler d’abord",
+    "toTables": "Créer avec des amis",
+    "feeling": "Qu’est-ce que ça te fait ?",
+    "example": "Une légère tristesse le matin. Début de printemps dans ma ville natale, sur le chemin de l’école, un premier amour. Il n’est pas partagé.",
+    "form": "Donne-lui une forme",
+    "forms": {
+      "music": {
+        "name": "Musique",
+        "detail": "Une courte esquisse instrumentale à écouter"
+      },
+      "lyrics": {
+        "name": "Paroles",
+        "detail": "Les mots et la structure d’une chanson"
+      },
+      "poem": {
+        "name": "Poème",
+        "detail": "Un poème original"
+      },
+      "haiku": {
+        "name": "Haïku",
+        "detail": "Un petit moment en trois lignes"
+      },
+      "story": {
+        "name": "Récit",
+        "detail": "Une première scène, pas tout un roman"
+      },
+      "image": {
+        "name": "Image",
+        "detail": "Une description, puis l’image avec ta propre clé"
+      },
+      "film": {
+        "name": "Film",
+        "detail": "Un traitement et une suite de plans"
+      }
     },
-    "teaser": "Nouveau : installe-toi à une table avec des amis, et que vos voix deviennent une seule pièce."
+    "style": "Style ou genre (facultatif)",
+    "stylePlaceholder": "Dream pop, piano dépouillé, réalisme magique…",
+    "creating": "En cours…",
+    "create": "Créer : {form}",
+    "keptOnAccount": "Tes mots sont envoyés à une IA quand tu crées. Tes œuvres restent dans ton compte jusqu’à ce que tu les supprimes. Rien n’est publié.",
+    "keptHere": "Pas besoin de compte. Tes mots sont envoyés à une IA quand tu crées. Tes œuvres restent sur cet appareil jusqu’à ce que tu les supprimes.",
+    "listen": "Écouter un exemple",
+    "sketch": {
+      "style": "Doux, dépouillé, doux-amer",
+      "title": "Le chemin avant la cloche",
+      "text": "Une mélodie hésitante sur de chauds accords mineurs. L’espace entre les notes laisse le sentiment en suspens ; la dernière phrase rentre presque à la maison."
+    },
+    "yourWork": "Ton œuvre",
+    "signIn": "Se connecter",
+    "working": "C’est en cours. Cela prend jusqu’à une demi-minute.",
+    "emptyTitle": "Un moment. Beaucoup d’œuvres possibles.",
+    "emptyBody": "Commence par une esquisse, un poème ou une première scène. Essaie ensuite le même sentiment sous une autre forme, ou dis ce qu’il faut changer. Chaque version est gardée.",
+    "limits": "La musique est un court instrumental de synthèse, sans voix. Pour le film, tu reçois un traitement, pas une vidéo.",
+    "version": "version {version}",
+    "revision": "retouchée",
+    "source": {
+      "ai": "écrit avec une IA",
+      "sketch": "exemple composé, sans IA"
+    },
+    "image": {
+      "prompt": "Décris l’image",
+      "make": "Faire l’image",
+      "note": "Utilise ta propre clé OpenAI, xAI ou OpenRouter enregistrée dans <account>ton compte</account>. L’image est gardée à une adresse publique."
+    },
+    "copy": "Copier",
+    "copied": "Copié",
+    "download": "Télécharger",
+    "article": "Écrire un article",
+    "share": "Publier un post",
+    "keep": "Enregistrer sur OrangeCat",
+    "keepNote": "Dans My things sur OrangeCat, visible par toi seul·e jusqu’à ce que tu le partages.",
+    "publish": "Publier ou vendre sur OrangeCat",
+    "change": "Qu’est-ce que tu changerais ?",
+    "changePlaceholder": "Moins lisse. Plus comme un souvenir. Laisse la fin ouverte.",
+    "revise": "Changer",
+    "reviseNote": "Cela fait une nouvelle version. Celle-ci reste dans tes œuvres.",
+    "tryAs": "Le même sentiment en",
+    "works": "Tes œuvres",
+    "delete": "Supprimer {title}",
+    "deleteEverywhere": "Supprimer « {title} » ? L’œuvre disparaît de ton compte, sur tous tes appareils.",
+    "deleteHere": "Supprimer « {title} » ? L’œuvre n’est que sur cet appareil.",
+    "music": {
+      "note": "Esquisse instrumentale, {bpm} battements par minute, faite sur cet appareil",
+      "label": "{title}, esquisse instrumentale",
+      "download": "Télécharger le son (WAV)"
+    }
+  },
+  "Privacy": {
+    "title": "Vie privée",
+    "lede": "Ce que le Studio sait de toi, qui le voit, et comment le reprendre.",
+    "visit": {
+      "title": "Sans compte",
+      "body": "Tu peux créer, discuter et t’asseoir à la table d’amis sans compte. Il n’y a ni publicité, ni pistage, ni mesure d’audience. Tes œuvres et tes chats sont sur ton appareil, pas ici. Contre les abus, nous comptons les demandes par adresse internet pendant un jour au plus, en mémoire seulement."
+    },
+    "account": {
+      "title": "Avec un compte",
+      "body": "Nous gardons ton adresse e-mail, ta façon de te connecter et tes œuvres, pour que tu les retrouves sur chaque appareil. Tu choisis le nom que tu veux. Si tu enregistres une clé pour ton propre modèle, elle est chiffrée et n’est plus jamais affichée. Une image que tu fais est gardée à une adresse publique : qui a l’adresse peut l’ouvrir. Un cookie te garde connecté·e."
+    },
+    "tables": {
+      "title": "À une table",
+      "body": "Nous gardons le nom que tu y as choisi, ton enregistrement, ce qui en a été compris et la pièce finie, jusqu’à ce que quelqu’un les supprime. Les autres ne reçoivent jamais ton enregistrement ni ta réponse entière. Ils reçoivent la pièce, avec les morceaux de toi qui s’y trouvent. Qui a le lien voit la question et combien de personnes sont assises. Un cookie retient ta chaise. Tu peux partir à tout moment et reprendre ta voix."
+    },
+    "ai": {
+      "title": "Ce qui va à une IA",
+      "body": "Ce que tu écris pour une œuvre ou dans le chat, ce que tu dis au micro et les réponses à une table vont à un service d’IA qui les traite. Ils sont envoyés sans le nom de ton compte ni ton adresse e-mail, et nous ne les consignons pas. Si tu as connecté ton propre modèle, tes mots vont à celui-là."
+    },
+    "others": {
+      "title": "Autres services",
+      "body": "Les e-mails sont livrés par un service de messagerie. Les boutons qui mènent à OrangeCat emportent ton œuvre dans le lien quand tu les presses. Le bouton d’avis sur ces pages vient de Loki, notre propre outil ; ce que tu y écris est lu par les personnes qui construisent le Studio."
+    },
+    "yours": {
+      "title": "Cela reste à toi",
+      "body": "Supprime une œuvre dans la liste de tes œuvres, et une table sur sa propre page. Supprime ton compte sur la page du compte, et tes œuvres, tes images et les tables que tu as ouvertes sont supprimées avec lui."
+    },
+    "accountLink": "Aller à mon compte"
   }
 }
