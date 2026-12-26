@@ -76,6 +76,7 @@ export function StudioChat() {
       starters={STARTERS.map((key) => t(`starter.${key}`))}
       footnote={t("footnote")}
       labels={labels.app}
+      talk={{ labels: labels.talk }}
       composer={{
         attach: false, // experience-exempt: the free models here read words only
         voice: { transcribeUrl: "/api/transcribe" },

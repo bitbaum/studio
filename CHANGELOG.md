@@ -5,6 +5,7 @@ What changed for the people who use the Studio, newest first.
 ## 0.3.0 — 2026-12-26
 
 - **A chat.** Talk an idea through with an AI that writes with you, by voice or by keyboard, then make a work of what you said with one tap. {#chat}
+- **Talk with it.** Press the sound wave in the chat, speak, and hear the answer. {#chat}
 - **Speak anywhere.** Every text field for a work has a microphone now. {#microphone}
 - **Three languages, all the way through.** The first page and everything you make there now speak German and French too. {#three-languages}
 - **A real menu.** Create, Tables and Chat are one tap away on every page, and your account has its own corner.
